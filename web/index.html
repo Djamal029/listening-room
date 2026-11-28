@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-name">Listening Room</span>
+    <span class="brand-sub">Real podcasts, free, for English practice</span>
+  </div>
+  <nav class="tabs" aria-label="Views">
+    <button class="tab is-active" data-view="library" type="button">Podcasts</button>
+    <button class="tab" data-view="vocab" type="button">My vocabulary</button>
+  </nav>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><span class="stat-num" id="today-min">0</span><span class="stat-lbl">min today</span></div>
+    <div class="stat"><span class="stat-num" id="streak">0</span><span class="stat-lbl">day streak</span></div>
+    <div class="goal" title="Daily goal: 20 minutes"><div class="goal-bar" id="goal-bar"></div></div>
+  </div>
+</header>
+
+<div class="layout" id="view-library">
+  <aside class="side" id="side" aria-label="Podcasts"></aside>
+  <main class="main" id="main">
+    <div class="empty">
+      <h1>Pick a podcast on the left</h1>
+      <p>Start with <strong>6 Minute English</strong> if you want clear, slower English with the vocabulary explained. Move to news and science shows when 0.9x feels comfortable.</p>
+      <h2>How to practise</h2>
+      <ol class="method">
+        <li><strong>Listen once</strong> without stopping, just for the general idea.</li>
+        <li><strong>Loop a hard sentence</strong>: press <kbd>A</kbd> at its start and <kbd>B</kbd> at its end, then repeat it aloud (shadowing).</li>
+        <li><strong>Write new words</strong> in the notes of the episode. They are collected in <em>My vocabulary</em>.</li>
+        <li><strong>Check the transcript</strong> when the episode page offers one (BBC Learning English always does).</li>
+      </ol>
+    </div>
+  </main>
+</div>
+
+<div class="layout single" id="view-vocab" hidden>
+  <main class="main">
+    <div class="vocab-head">
+      <h1>My vocabulary</h1>
+      <button class="btn ghost" id="export-vocab" type="button">Download as text</button>
+    </div>
+    <div id="vocab-list"></div>
+  </main>
+</div>
+
+<footer class="player" id="player" hidden>
+  <div class="p-info">
+    <div class="p-title" id="p-title"></div>
+    <div class="p-show" id="p-show"></div>
+  </div>
+  <div class="p-controls">
+    <button class="pbtn" id="back5" type="button" title="Back 5 seconds (Left arrow)" aria-label="Back 5 seconds">−5s</button>
+    <button class="pbtn play" id="play" type="button" title="Play or pause (Space)" aria-label="Play">
+      <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg>
+      <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <button class="pbtn" id="fwd5" type="button" title="Forward 5 seconds (Right arrow)" aria-label="Forward 5 seconds">+5s</button>
+  </div>
+  <div class="p-seek">
+    <span class="time" id="t-cur">0:00</span>
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
+    <span class="time" id="t-dur">0:00</span>
+  </div>
+  <div class="p-tools">
+    <label class="speed">Speed
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.75">0.75x</option><option value="0.85">0.85x</option><option value="0.9">0.9x</option>
+        <option value="1" selected>1x</option><option value="1.1">1.1x</option><option value="1.25">1.25x</option>
+      </select>
+    </label>
+    <div class="loop" role="group" aria-label="A-B loop">
+      <button class="pbtn sm" id="loop-a" type="button" title="Loop start (A)">A</button>
+      <button class="pbtn sm" id="loop-b" type="button" title="Loop end (B)">B</button>
+      <button class="pbtn sm" id="loop-x" type="button" title="Clear loop (L)" disabled>Clear</button>
+      <span class="loop-state" id="loop-state">No loop</span>
+    </div>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
