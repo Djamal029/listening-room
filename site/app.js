@@ -76,6 +76,7 @@
       const { value } = await r.json();
       if (isNew) store.set("counted", true);
       el.textContent = Number(value).toLocaleString("en-GB");
+      $("#visitors-label").textContent = Number(value) === 1 ? "visitor" : "visitors";
       el.closest(".visitors").hidden = false;
     } catch { /* counter unavailable: show nothing */ }
   }
