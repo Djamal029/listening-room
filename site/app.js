@@ -1,0 +1,401 @@
+/* Listening Room: free podcasts in English, with a player built for listening practice.
+   Static site: the episode lists come from data/*.json, rebuilt every day by build.py.
+   Personal progress (positions, minutes, notes) stays in this browser. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const GOAL_MIN = 20;
+  const ARCHIVE_DAYS = 365;
+  const main = $("#main");
+
+  // ---------- local storage, guarded ----------
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("lr:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem("lr:" + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
+  };
+  const state = {
+    pos: store.get("pos", {}), done: store.get("done", {}), notes: store.get("notes", {}),
+    minutes: store.get("minutes", {}), speed: store.get("speed", 1), last: store.get("last", null),
+  };
+  const save = (k) => store.set(k, state[k]);
+
+  // ---------- formatting ----------
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clock = (t) => {
+    if (!isFinite(t) || t < 0) t = 0;
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = Math.floor(t % 60);
+    return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
+  };
+  const length = (t) => !t ? "" : t >= 3600 ? `${Math.floor(t / 3600)} h ${String(Math.round((t % 3600) / 60)).padStart(2, "0")}` : `${Math.max(1, Math.round(t / 60))} min`;
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const longDate = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const age = (iso) => iso ? Math.floor((Date.now() - new Date(iso + "T12:00:00")) / 864e5) : null;
+  const status = (iso) => {
+    const d = age(iso);
+    if (d === null) return "";
+    if (d > ARCHIVE_DAYS) return `<span class="tag archive">archive · ${new Date(iso).getFullYear()}</span>`;
+    if (d <= 7) return `<span class="tag new">new · ${d <= 0 ? "today" : d + "d"}</span>`;
+    return `<span class="tag">${d < 60 ? d + " days ago" : longDate(iso)}</span>`;
+  };
+  const img = (url, alt = "") => url ? `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" decoding="async">` : `<div class="cover-blank"></div>`;
+  const icon = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' };
+
+  // ---------- data ----------
+  let overview = null;
+  const feedCache = {};
+  const byId = {};
+  async function getOverview() {
+    if (overview) return overview;
+    const r = await fetch("data/overview.json", { cache: "no-cache" });
+    if (!r.ok) throw new Error("The podcast list is not built yet. Run python build.py.");
+    overview = await r.json();
+    overview.groups.forEach((g) => g.feeds.forEach((f) => (byId[f.id] = { ...f, group: g })));
+    const built = new Date(overview.built_at * 1000);
+    $("#foot").innerHTML = `Episode lists updated <span class="num">${built.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} ${built.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}</span>. Audio is streamed directly from each publisher; every podcast listed is free to the public.`;
+    return overview;
+  }
+  async function getFeed(id) {
+    if (!feedCache[id]) {
+      const r = await fetch(`data/feeds/${encodeURIComponent(id)}.json`, { cache: "no-cache" });
+      if (!r.ok) throw new Error("This podcast is unavailable today.");
+      feedCache[id] = await r.json();
+    }
+    return feedCache[id];
+  }
+
+  // ---------- daily figures ----------
+  function renderToday() {
+    const today = Math.floor((state.minutes[dayKey()] || 0) / 60);
+    $("#today-min").textContent = today;
+    $("#goal-bar").style.width = Math.min(100, (today / GOAL_MIN) * 100) + "%";
+    let streak = 0; const d = new Date();
+    if ((state.minutes[dayKey(d)] || 0) < 60) d.setDate(d.getDate() - 1);
+    while ((state.minutes[dayKey(d)] || 0) >= 60) { streak++; d.setDate(d.getDate() - 1); }
+    $("#streak").textContent = streak;
+  }
+
+  // ---------- routing ----------
+  let currentFeed = null;
+  let theme = "all", query = "";
+  async function route() {
+    const h = location.hash.replace(/^#\/?/, "");
+    const [page, arg] = h.split("/");
+    $$(".tabs a").forEach((a) => a.toggleAttribute("aria-current", false));
+    const tab = page === "vocabulary" ? "vocabulary" : page === "method" ? "method" : "library";
+    $(`.tabs a[data-tab="${tab}"]`).setAttribute("aria-current", "page");
+    try {
+      if (page === "p" && arg) await renderPodcast(decodeURIComponent(arg));
+      else if (page === "vocabulary") renderVocab();
+      else if (page === "method") renderMethod();
+      else await renderLibrary();
+    } catch (e) {
+      main.innerHTML = `<div class="empty">${esc(e.message)}</div>`;
+    }
+  }
+  window.addEventListener("hashchange", () => { route(); window.scrollTo(0, 0); });
+
+  // ---------- library ----------
+  async function renderLibrary() {
+    currentFeed = null;
+    const ov = await getOverview();
+    const all = ov.groups.flatMap((g) => g.feeds);
+    const live = all.filter((f) => f.ok);
+    const fresh = live.filter((f) => age(f.latest) !== null && age(f.latest) <= 7).length;
+    const last = state.last;
+    const lastPos = last ? state.pos[last.ep.id] || 0 : 0;
+    main.innerHTML = `
+      <section class="intro">
+        <div>
+          <h1>Train your ear on <em>real</em> English.</h1>
+          <p class="lede">Podcasts about statistics, machine learning, medicine, finance, history and more, at native speed. Slow them down, repeat a sentence until you catch every word, and keep the new vocabulary.</p>
+        </div>
+        <div class="figures">
+          <div class="figure"><b>${live.length}</b><span>podcasts</span></div>
+          <div class="figure"><b>${ov.groups.length}</b><span>themes</span></div>
+          <div class="figure"><b>${fresh}</b><span>new this week</span></div>
+        </div>
+      </section>
+      ${last ? `
+      <button class="card resume" type="button" id="resume">
+        ${img(last.cover)}
+        <span><span class="resume-kicker">Continue · ${esc(last.show)}</span><span class="resume-title" style="display:block">${esc(last.ep.title)}</span>
+        <span class="resume-meta" style="display:block">${lastPos ? "at " + clock(lastPos) : "from the start"}${last.ep.duration ? " of " + clock(last.ep.duration) : ""}</span></span>
+        <span class="round">${icon.play}</span>
+      </button>` : ""}
+      <section class="finder">
+        <input class="field" id="q" type="search" placeholder="Search a podcast, a host or a topic" value="${esc(query)}" autocomplete="off" aria-label="Search podcasts">
+        <div class="pill-row" role="group" aria-label="Themes">
+          <button class="pill" type="button" data-theme="all" aria-pressed="${theme === "all"}">All<span class="num">${live.length}</span></button>
+          ${ov.groups.map((g) => `<button class="pill" type="button" data-theme="${g.id}" aria-pressed="${theme === g.id}">${esc(g.title)}<span class="num">${g.feeds.filter((f) => f.ok).length}</span></button>`).join("")}
+        </div>
+      </section>
+      <div id="shelves"></div>`;
+    $("#resume")?.addEventListener("click", () => play(last.ep, { name: last.show, id: last.feed, image: last.cover }));
+    $("#q").addEventListener("input", (e) => { query = e.target.value; renderShelves(); });
+    $$(".pill[data-theme]").forEach((b) => b.addEventListener("click", () => {
+      theme = b.dataset.theme;
+      $$(".pill[data-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderShelves();
+    }));
+    renderShelves();
+  }
+
+  function renderShelves() {
+    const q = query.trim().toLowerCase();
+    const html = overview.groups
+      .filter((g) => theme === "all" || g.id === theme)
+      .map((g) => {
+        const feeds = g.feeds.filter((f) => f.ok && (!q || `${f.name} ${f.by} ${g.title}`.toLowerCase().includes(q)));
+        if (!feeds.length) return "";
+        return `
+          <section class="shelf">
+            <div class="shelf-head">
+              <div><h2>${esc(g.title)}</h2><p>${esc(g.hint)}</p></div>
+              <span class="num">${feeds.length} podcast${feeds.length > 1 ? "s" : ""}</span>
+            </div>
+            <div class="grid">${feeds.map((f) => `
+              <a class="show" href="#/p/${encodeURIComponent(f.id)}">
+                ${img(f.image, f.name + " cover")}
+                <span class="show-name">${esc(f.name)}</span>
+                <span class="show-by">${esc(f.by)}</span>
+                ${status(f.latest)}
+              </a>`).join("")}</div>
+          </section>`;
+      }).join("");
+    $("#shelves").innerHTML = html || `<div class="empty">No podcast matches “${esc(query)}”.</div>`;
+    $("#shelves").style.display = "grid";
+    $("#shelves").style.gap = "44px";
+  }
+
+  // ---------- podcast page ----------
+  async function renderPodcast(id) {
+    await getOverview();
+    main.innerHTML = `<p class="muted">Loading episodes…</p>`;
+    const data = await getFeed(id);
+    currentFeed = data;
+    const meta = byId[id];
+    const latest = data.episodes.find((e) => e.date)?.date;
+    const total = data.episodes.reduce((s, e) => s + (e.duration || 0), 0);
+    main.innerHTML = `
+      <nav class="crumb"><a href="#/">Library</a>${meta ? ` / ${esc(meta.group.title)}` : ""}</nav>
+      <header class="card pod-head">
+        ${img(data.image, data.name + " cover")}
+        <div>
+          <h1>${esc(data.name)}</h1>
+          <p class="pod-by">${esc(data.by)}</p>
+          ${data.summary ? `<p class="pod-summary">${esc(data.summary)}</p>` : ""}
+          <div class="pod-meta">
+            <span>${data.episodes.length} recent episodes</span>
+            ${total ? `<span>${Math.round(total / 3600)} h of listening</span>` : ""}
+            ${status(latest)}
+            ${data.site ? `<a class="btn sm" href="${esc(data.site)}" target="_blank" rel="noopener">Website</a>` : ""}
+          </div>
+        </div>
+      </header>
+      <ul class="eps">${data.episodes.map(episode).join("")}</ul>`;
+    $$(".ep").forEach(bindEpisode);
+    markPlaying();
+  }
+
+  function episode(ep, i) {
+    const pos = state.pos[ep.id] || 0;
+    const pct = ep.duration ? Math.min(100, (pos / ep.duration) * 100) : 0;
+    const note = state.notes[ep.id]?.text || "";
+    const transcriptHint = /bbc\.co/.test(ep.link) ? " · transcript" : "";
+    return `
+      <li class="card ep" data-i="${i}">
+        <div class="ep-row">
+          <button class="ep-play" type="button" aria-label="Play “${esc(ep.title)}”">${icon.play}</button>
+          <div>
+            <div class="ep-title">${esc(ep.title)}</div>
+            <div class="ep-meta">
+              <span>${esc(longDate(ep.date))}</span>
+              ${ep.duration ? `<span>${length(ep.duration)}</span>` : ""}
+              ${state.done[ep.id] ? `<span class="tag new">listened</span>` : pos > 5 ? `<span class="bar" title="${clock(pos)}"><i style="width:${pct}%"></i></span>` : ""}
+              ${note ? `<span class="tag archive">notes</span>` : ""}
+            </div>
+          </div>
+          <span class="ep-chev" aria-hidden="true">›</span>
+        </div>
+        <div class="ep-body">
+          <div class="ep-links">
+            ${ep.link ? `<a class="btn sm" href="${esc(ep.link)}" target="_blank" rel="noopener">Episode page${transcriptHint}</a>` : ""}
+            ${ep.transcript ? `<a class="btn sm" href="${esc(ep.transcript)}" target="_blank" rel="noopener">Transcript</a>` : ""}
+            <button class="btn sm toggle-done" type="button">${state.done[ep.id] ? "Mark as not listened" : "Mark as listened"}</button>
+          </div>
+          <div class="ep-desc">${esc(ep.description)}</div>
+          <div class="notes">
+            <label for="n-${i}">My notes and new words</label>
+            <textarea id="n-${i}" placeholder="to grapple with (something): to try hard to deal with a difficult problem">${esc(note)}</textarea>
+            <small>Saved in this browser. All notes are gathered in “My vocabulary”.</small>
+          </div>
+        </div>
+      </li>`;
+  }
+
+  function bindEpisode(li) {
+    const ep = currentFeed.episodes[+li.dataset.i];
+    $(".ep-row", li).addEventListener("click", (e) => { if (!e.target.closest(".ep-play")) li.classList.toggle("is-open"); });
+    $(".ep-play", li).addEventListener("click", () => { play(ep, currentFeed); li.classList.add("is-open"); });
+    $(".toggle-done", li).addEventListener("click", () => {
+      if (state.done[ep.id]) delete state.done[ep.id]; else state.done[ep.id] = true;
+      save("done"); redrawEpisode(+li.dataset.i);
+    });
+    let timer = 0;
+    $("textarea", li).addEventListener("input", (e) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const text = e.target.value.trim();
+        if (text) state.notes[ep.id] = { text, title: ep.title, show: currentFeed.name, feed: currentFeed.id, date: ep.date, link: ep.link };
+        else delete state.notes[ep.id];
+        save("notes");
+      }, 400);
+    });
+  }
+
+  function redrawEpisode(i) {
+    const li = $(`.ep[data-i="${i}"]`); if (!li || !currentFeed) return;
+    const open = li.classList.contains("is-open");
+    const tmp = document.createElement("ul"); tmp.innerHTML = episode(currentFeed.episodes[i], i);
+    const fresh = tmp.firstElementChild; li.replaceWith(fresh); bindEpisode(fresh);
+    if (open) fresh.classList.add("is-open");
+    markPlaying();
+  }
+
+  // ---------- vocabulary ----------
+  function renderVocab() {
+    currentFeed = null;
+    const items = Object.values(state.notes).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    main.innerHTML = `
+      <div class="page-head">
+        <h1>My <em>vocabulary</em></h1>
+        ${items.length ? `<button class="btn" type="button" id="export">Download as text</button>` : ""}
+      </div>
+      <section class="vocab">${items.length ? items.map((n) => `
+        <article class="card">
+          <h3>${esc(n.title)}</h3>
+          <div class="src">${esc(n.show)}${n.date ? " · " + esc(longDate(n.date)) : ""}${n.feed ? ` · <a href="#/p/${encodeURIComponent(n.feed)}">open podcast</a>` : ""}</div>
+          <pre>${esc(n.text)}</pre>
+        </article>`).join("") : `<div class="empty">No notes yet. Open an episode, write the words you did not know, and they will appear here.</div>`}
+      </section>`;
+    $("#export")?.addEventListener("click", () => {
+      const txt = items.map((n) => `${n.title} (${n.show}${n.date ? ", " + n.date : ""})\n${n.text}\n`).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
+      a.download = `my-english-vocabulary-${dayKey()}.txt`;
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+  }
+
+  // ---------- method ----------
+  function renderMethod() {
+    currentFeed = null;
+    main.innerHTML = `
+      <div class="page-head"><h1>How to <em>practise</em></h1></div>
+      <section class="steps">
+        <article class="card"><h3>Listen once</h3><p>Play the episode without stopping. Aim for the general idea, not every word. Start with Learner English if native speed feels too fast.</p></article>
+        <article class="card"><h3>Slow it down</h3><p>Set the speed to 0.9× or 0.85×. The voice stays natural, and you hear the linking between words.</p></article>
+        <article class="card"><h3>Loop a sentence</h3><p>Press <kbd>A</kbd> where a hard sentence starts and <kbd>B</kbd> where it ends. It repeats until you clear it. Say it aloud with the speaker: this is shadowing.</p></article>
+        <article class="card"><h3>Keep the words</h3><p>Write new expressions in the episode notes with a short definition. Review them in My vocabulary, or download them.</p></article>
+        <article class="card"><h3>Check the text</h3><p>BBC Learning English episode pages carry a full transcript, and some podcasts publish one in the feed. Read it after listening, not before.</p></article>
+        <article class="card"><h3>Little and often</h3><p>Twenty minutes a day beats two hours on Sunday. The counter at the top tracks your minutes and your streak.</p></article>
+      </section>
+      <section class="card keys">
+        <span><kbd>Space</kbd> play or pause</span>
+        <span><kbd>←</kbd> <kbd>→</kbd> back or forward 5 s</span>
+        <span><kbd>A</kbd> <kbd>B</kbd> loop start and end</span>
+        <span><kbd>L</kbd> clear the loop</span>
+      </section>`;
+  }
+
+  // ---------- player ----------
+  const audio = $("#audio"), player = $("#player");
+  let playing = null, loopA = null, loopB = null, lastT = null, tick = 0, seeking = false;
+
+  function play(ep, show) {
+    if (playing?.ep.id !== ep.id) {
+      playing = { ep, show: { id: show.id, name: show.name, image: show.image } };
+      audio.src = ep.audio;
+      clearLoop();
+      const start = state.pos[ep.id] || 0;
+      audio.addEventListener("loadedmetadata", () => { if (start > 5 && start < audio.duration - 10) audio.currentTime = start; }, { once: true });
+      $("#p-title").textContent = ep.title;
+      $("#p-show").textContent = show.name + (ep.date ? " · " + longDate(ep.date) : "");
+      const pc = $("#p-cover"); pc.hidden = !show.image; if (show.image) pc.src = show.image;
+      player.hidden = false;
+      document.body.classList.add("has-player");
+      state.last = { ep, show: show.name, feed: show.id, cover: show.image || "" }; save("last");
+    }
+    audio.playbackRate = state.speed;
+    audio.play().catch(() => {});
+    markPlaying();
+  }
+  function markPlaying() {
+    $$(".ep").forEach((li) => li.classList.toggle("is-playing", !!(playing && currentFeed && currentFeed.episodes[+li.dataset.i]?.id === playing.ep.id)));
+  }
+  const toggle = () => { if (playing) audio.paused ? audio.play().catch(() => {}) : audio.pause(); };
+  const skip = (s) => { if (playing) audio.currentTime = Math.max(0, Math.min((audio.duration || 0) - 0.5, audio.currentTime + s)); };
+
+  function loopUI() {
+    $("#loop-a").classList.toggle("set", loopA !== null);
+    $("#loop-b").classList.toggle("set", loopB !== null);
+    $("#loop-x").disabled = loopA === null && loopB === null;
+    $("#loop-state").textContent = loopA !== null && loopB !== null ? `${clock(loopA)}–${clock(loopB)}` : loopA !== null ? `from ${clock(loopA)}` : "";
+  }
+  function clearLoop() { loopA = loopB = null; loopUI(); }
+  function setA() { if (!playing) return; loopA = audio.currentTime; if (loopB !== null && loopB <= loopA) loopB = null; loopUI(); }
+  function setB() { if (!playing || loopA === null) return; if (audio.currentTime > loopA + 0.5) { loopB = audio.currentTime; audio.currentTime = loopA; } loopUI(); }
+
+  function persist() {
+    if (playing && isFinite(audio.currentTime) && audio.currentTime > 5) { state.pos[playing.ep.id] = Math.floor(audio.currentTime); save("pos"); }
+    save("minutes"); renderToday();
+  }
+  audio.addEventListener("play", () => { player.classList.add("is-playing"); lastT = null; });
+  audio.addEventListener("pause", () => { player.classList.remove("is-playing"); persist(); });
+  audio.addEventListener("loadedmetadata", () => { $("#t-dur").textContent = clock(audio.duration); });
+  audio.addEventListener("ended", () => {
+    if (!playing) return;
+    state.done[playing.ep.id] = true; save("done"); delete state.pos[playing.ep.id]; save("pos");
+    const i = currentFeed?.episodes.findIndex((e) => e.id === playing.ep.id);
+    if (i >= 0) redrawEpisode(i);
+  });
+  audio.addEventListener("timeupdate", () => {
+    const t = audio.currentTime;
+    if (loopA !== null && loopB !== null && t >= loopB) { audio.currentTime = loopA; return; }
+    $("#t-cur").textContent = clock(t);
+    if (!seeking && audio.duration) $("#seek").value = Math.round((t / audio.duration) * 1000);
+    if (!audio.paused && lastT !== null) {
+      const dt = t - lastT;
+      if (dt > 0 && dt < 2) { const k = dayKey(); state.minutes[k] = (state.minutes[k] || 0) + dt / (audio.playbackRate || 1); }
+    }
+    lastT = t;
+    if (++tick % 20 === 0) persist();
+  });
+  const seek = $("#seek");
+  seek.addEventListener("input", () => { seeking = true; $("#t-cur").textContent = clock((seek.value / 1000) * (audio.duration || 0)); });
+  seek.addEventListener("change", () => { if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration; seeking = false; lastT = null; });
+  $("#play").onclick = toggle;
+  $("#back5").onclick = () => skip(-5);
+  $("#fwd5").onclick = () => skip(5);
+  $("#loop-a").onclick = setA;
+  $("#loop-b").onclick = setB;
+  $("#loop-x").onclick = clearLoop;
+  const speed = $("#speed");
+  speed.value = String(state.speed);
+  speed.onchange = () => { state.speed = +speed.value; save("speed"); audio.playbackRate = state.speed; };
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("textarea, input, select") || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === " " && playing) { e.preventDefault(); toggle(); }
+    else if (k === "arrowleft" && playing) { e.preventDefault(); skip(-5); }
+    else if (k === "arrowright" && playing) { e.preventDefault(); skip(5); }
+    else if (k === "a") setA();
+    else if (k === "b") setB();
+    else if (k === "l") clearLoop();
+  });
+  window.addEventListener("pagehide", persist);
+
+  renderToday();
+  loopUI();
+  route();
+})();

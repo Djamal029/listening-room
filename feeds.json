@@ -46,6 +46,42 @@
           "name": "Grammar Girl",
           "by": "Mignon Fogarty",
           "url": "https://feeds.acast.com/public/shows/69c1476c007cdcf83fc0964b"
+        },
+        {
+          "id": "curious-minds",
+          "name": "English Learning for Curious Minds",
+          "by": "Leonardo English",
+          "url": "https://feeds.transistor.fm/leonardo-english-english-language-learning-for-curious-minds"
+        },
+        {
+          "id": "culips",
+          "name": "Culips Everyday English",
+          "by": "Culips",
+          "url": "https://esl.culips.com/feed/podcast/"
+        },
+        {
+          "id": "business-english-pod",
+          "name": "Business English Pod",
+          "by": "BusinessEnglishPod.com",
+          "url": "http://feeds.feedburner.com/businessenglishpod"
+        },
+        {
+          "id": "easy-english",
+          "name": "Easy English Podcasts",
+          "by": "Easy English",
+          "url": "https://anchor.fm/s/4783b3e0/podcast/rss"
+        },
+        {
+          "id": "real-english-conv",
+          "name": "Real English Conversations",
+          "by": "Curtis Davies",
+          "url": "https://rss.libsyn.com/shows/441930/destinations/3695967.xml"
+        },
+        {
+          "id": "simple-english-news",
+          "name": "Simple English News Daily",
+          "by": "SEND7",
+          "url": "https://www.spreaker.com/show/4907677/episodes/feed"
         }
       ]
     },
@@ -89,6 +125,67 @@
           "name": "Linear Digressions",
           "by": "Katie Malone and Ben Jaffe",
           "url": "https://feeds.feedburner.com/linear-digressions?format=xml"
+        },
+        {
+          "id": "effective-statistician",
+          "name": "The Effective Statistician",
+          "by": "Alexander Schacht and Benjamin Piske, with PSI",
+          "url": "https://podcastae8fac.podigee.io/feed/aac"
+        },
+        {
+          "id": "stats-stories",
+          "name": "Stats + Stories",
+          "by": "Miami University",
+          "url": "https://feeds.soundcloud.com/users/soundcloud:users:483713610/sounds.rss"
+        },
+        {
+          "id": "epi-counts",
+          "name": "Epidemiology Counts",
+          "by": "Society for Epidemiologic Research",
+          "url": "https://serepidemiologycounts.blubrry.net/feed/podcast/"
+        },
+        {
+          "id": "test-set",
+          "name": "The Test Set",
+          "by": "Posit",
+          "url": "https://rss.buzzsprout.com/2512485.rss"
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "title": "Data science and programming",
+      "hint": "Python, R and the daily work of data people.",
+      "feeds": [
+        {
+          "id": "dataframed",
+          "name": "DataFramed",
+          "by": "DataCamp",
+          "url": "https://feeds.captivate.fm/dataframed/"
+        },
+        {
+          "id": "talk-python",
+          "name": "Talk Python To Me",
+          "by": "Michael Kennedy",
+          "url": "https://talkpython.fm/episodes/rss"
+        },
+        {
+          "id": "python-bytes",
+          "name": "Python Bytes",
+          "by": "Michael Kennedy",
+          "url": "https://pythonbytes.fm/episodes/rss"
+        },
+        {
+          "id": "r-weekly",
+          "name": "R Weekly Highlights",
+          "by": "Eric Nantz",
+          "url": "https://serve.podhome.fm/rss/bb28afcc-137e-5c66-b231-4ffad7979b44"
+        },
+        {
+          "id": "tds",
+          "name": "Towards Data Science",
+          "by": "The TDS team",
+          "url": "https://anchor.fm/s/36b4844/podcast/rss"
         }
       ]
     },
@@ -156,6 +253,60 @@
           "name": "Talking Machines",
           "by": "Tote Bag Productions",
           "url": "https://feeds.acast.com/public/shows/6310c29b8aeabb0014b25f40"
+        },
+        {
+          "id": "dwarkesh",
+          "name": "Dwarkesh Podcast",
+          "by": "Dwarkesh Patel",
+          "url": "https://apple.dwarkesh-podcast.workers.dev/feed.rss"
+        },
+        {
+          "id": "no-priors",
+          "name": "No Priors",
+          "by": "Sarah Guo and Elad Gil",
+          "url": "https://rss.art19.com/no-priors-ai"
+        },
+        {
+          "id": "ai-daily-brief",
+          "name": "The AI Daily Brief",
+          "by": "Nathaniel Whittemore",
+          "url": "https://anchor.fm/s/f7cac464/podcast/rss"
+        },
+        {
+          "id": "cognitive-revolution",
+          "name": "The Cognitive Revolution",
+          "by": "Nathan Labenz",
+          "url": "https://feeds.megaphone.fm/RINTP3108857801"
+        },
+        {
+          "id": "last-week-ai",
+          "name": "Last Week in AI",
+          "by": "Skynet Today",
+          "url": "https://rss.art19.com/last-week-in-ai"
+        },
+        {
+          "id": "gradient-dissent",
+          "name": "Gradient Dissent",
+          "by": "Weights & Biases",
+          "url": "https://feeds.captivate.fm/gradient-dissent/"
+        },
+        {
+          "id": "data-exchange",
+          "name": "The Data Exchange",
+          "by": "Ben Lorica",
+          "url": "https://rss.buzzsprout.com/682433.rss"
+        },
+        {
+          "id": "me-myself-ai",
+          "name": "Me, Myself, and AI",
+          "by": "MIT Sloan Management Review",
+          "url": "https://feeds.megaphone.fm/TPG7603691495"
+        },
+        {
+          "id": "training-data",
+          "name": "Training Data",
+          "by": "Sequoia Capital",
+          "url": "https://feeds.megaphone.fm/trainingdata"
         }
       ]
     },
@@ -223,6 +374,54 @@
           "name": "Talk Evidence",
           "by": "The BMJ",
           "url": "https://feed.podbean.com/talkevidence/feed.xml"
+        },
+        {
+          "id": "business-biotech",
+          "name": "Business of Biotech",
+          "by": "Ben Comer",
+          "url": "https://rss.buzzsprout.com/1011661.rss"
+        },
+        {
+          "id": "post-hoc",
+          "name": "Post-Hoc Live",
+          "by": "Endpoints News",
+          "url": "https://anchor.fm/s/105b020c4/podcast/rss"
+        },
+        {
+          "id": "biotech-2050",
+          "name": "Biotech 2050",
+          "by": "Biotech 2050",
+          "url": "https://feeds.soundcloud.com/users/soundcloud:users:703839116/sounds.rss"
+        },
+        {
+          "id": "bioinfo-chat",
+          "name": "The Bioinformatics Chat",
+          "by": "Roman Cheplyaka",
+          "url": "https://ro-che.info/bioinformatics.chat/feed.xml"
+        },
+        {
+          "id": "twiv",
+          "name": "This Week in Virology",
+          "by": "Vincent Racaniello",
+          "url": "http://feeds.feedburner.com/twivmp3"
+        },
+        {
+          "id": "annals",
+          "name": "Annals On Call",
+          "by": "American College of Physicians",
+          "url": "https://media.acponline.org/feeds/annals-on-call.xml"
+        },
+        {
+          "id": "curbsiders",
+          "name": "The Curbsiders",
+          "by": "Internal medicine",
+          "url": "https://audioboom.com/channels/5034728.rss"
+        },
+        {
+          "id": "freakonomics-md",
+          "name": "Freakonomics, M.D.",
+          "by": "Bapu Jena",
+          "url": "https://feeds.simplecast.com/Bx9_hnJH"
         }
       ]
     },
@@ -272,6 +471,30 @@
           "name": "Marketplace",
           "by": "Marketplace (APM)",
           "url": "https://feeds.publicradio.org/public_feeds/marketplace"
+        },
+        {
+          "id": "invest-best",
+          "name": "Invest Like the Best",
+          "by": "Patrick O'Shaughnessy",
+          "url": "https://feeds.megaphone.fm/CLS2859450455"
+        },
+        {
+          "id": "goldman-exchanges",
+          "name": "Exchanges",
+          "by": "Goldman Sachs",
+          "url": "https://feeds.megaphone.fm/GLD9218176758"
+        },
+        {
+          "id": "the-bid",
+          "name": "The Bid",
+          "by": "BlackRock",
+          "url": "https://rss.art19.com/the-bid"
+        },
+        {
+          "id": "capital-allocators",
+          "name": "Capital Allocators",
+          "by": "Ted Seides",
+          "url": "https://rss.libsyn.com/shows/94820/destinations/482814.xml"
         }
       ]
     },
@@ -315,6 +538,36 @@
           "name": "Macro Musings",
           "by": "David Beckworth, Mercatus Center",
           "url": "https://rss.libsyn.com/shows/138806/destinations/865793.xml"
+        },
+        {
+          "id": "ft-economics",
+          "name": "The Economics Show",
+          "by": "Soumaya Keynes, Financial Times",
+          "url": "https://feeds.acast.com/public/shows/664394a442f6710013618119"
+        },
+        {
+          "id": "tyler",
+          "name": "Conversations with Tyler",
+          "by": "Tyler Cowen",
+          "url": "https://rss.libsyn.com/shows/137081/destinations/850607.xml"
+        },
+        {
+          "id": "trade-talks",
+          "name": "Trade Talks",
+          "by": "Chad Bown",
+          "url": "https://rss.libsyn.com/shows/567665/destinations/4909910.xml"
+        },
+        {
+          "id": "capitalisnt",
+          "name": "Capitalisn't",
+          "by": "University of Chicago",
+          "url": "https://feeds.simplecast.com/XytPkydI"
+        },
+        {
+          "id": "hidden-forces",
+          "name": "Hidden Forces",
+          "by": "Demetri Kofinas",
+          "url": "https://rss.libsyn.com/shows/91567/destinations/457899.xml"
         }
       ]
     },
@@ -352,6 +605,43 @@
           "name": "Big Technology Podcast",
           "by": "Alex Kantrowitz",
           "url": "https://feeds.megaphone.fm/LI3617121267"
+        },
+        {
+          "id": "pivot",
+          "name": "Pivot",
+          "by": "Kara Swisher and Scott Galloway",
+          "url": "https://feeds.megaphone.fm/pivot"
+        },
+        {
+          "id": "prof-g",
+          "name": "The Prof G Pod",
+          "by": "Scott Galloway",
+          "url": "https://feeds.megaphone.fm/WWO6655869236"
+        },
+        {
+          "id": "lenny",
+          "name": "Lenny's Podcast",
+          "by": "Lenny Rachitsky",
+          "url": "https://api.substack.com/feed/podcast/10845.rss"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Work, careers and leadership",
+      "hint": "Meetings, management, careers: useful professional vocabulary.",
+      "feeds": [
+        {
+          "id": "hbr-ideacast",
+          "name": "HBR IdeaCast",
+          "by": "Harvard Business Review",
+          "url": "http://feeds.harvardbusiness.org/harvardbusiness/ideacast"
+        },
+        {
+          "id": "coaching-leaders",
+          "name": "Coaching for Leaders",
+          "by": "Dave Stachowiak",
+          "url": "https://feeds.podcastmirror.com/coaching-for-leaders"
         }
       ]
     },
@@ -395,6 +685,42 @@
           "name": "StarTalk",
           "by": "Neil deGrasse Tyson",
           "url": "https://feeds.simplecast.com/4T39_jAj"
+        },
+        {
+          "id": "science-friday",
+          "name": "Science Friday",
+          "by": "WNYC Studios",
+          "url": "https://feeds.simplecast.com/h18ZIZD_"
+        },
+        {
+          "id": "monkey-cage",
+          "name": "The Infinite Monkey Cage",
+          "by": "BBC Radio 4",
+          "url": "https://podcasts.files.bbci.co.uk/b00snr0w.rss"
+        },
+        {
+          "id": "crowdscience",
+          "name": "CrowdScience",
+          "by": "BBC World Service",
+          "url": "https://podcasts.files.bbci.co.uk/p04d42rc.rss"
+        },
+        {
+          "id": "inside-science",
+          "name": "BBC Inside Science",
+          "by": "BBC Radio 4",
+          "url": "https://podcasts.files.bbci.co.uk/b036f7w2.rss"
+        },
+        {
+          "id": "unexplainable",
+          "name": "Unexplainable",
+          "by": "Vox",
+          "url": "https://feeds.megaphone.fm/VMP9331026707"
+        },
+        {
+          "id": "ologies",
+          "name": "Ologies",
+          "by": "Alie Ward",
+          "url": "https://feeds.simplecast.com/FO6kxYGj"
         }
       ]
     },
@@ -420,6 +746,12 @@
           "name": "Huberman Lab",
           "by": "Andrew Huberman",
           "url": "https://feeds.megaphone.fm/hubermanlab"
+        },
+        {
+          "id": "health-check",
+          "name": "Health Check",
+          "by": "BBC World Service",
+          "url": "https://podcasts.files.bbci.co.uk/p002vsyw.rss"
         }
       ]
     },
@@ -457,6 +789,30 @@
           "name": "Philosophize This!",
           "by": "Stephen West",
           "url": "https://feeds.megaphone.fm/QCD6036500916"
+        },
+        {
+          "id": "in-our-time",
+          "name": "In Our Time",
+          "by": "BBC Radio 4",
+          "url": "https://podcasts.files.bbci.co.uk/b006qykl.rss"
+        },
+        {
+          "id": "throughline",
+          "name": "Throughline",
+          "by": "NPR",
+          "url": "https://feeds.npr.org/510333/podcast.xml"
+        },
+        {
+          "id": "hardcore-history",
+          "name": "Hardcore History",
+          "by": "Dan Carlin",
+          "url": "https://feeds.feedburner.com/dancarlin/history?format=xml"
+        },
+        {
+          "id": "this-american-life",
+          "name": "This American Life",
+          "by": "This American Life",
+          "url": "https://www.thisamericanlife.org/podcast/rss.xml"
         }
       ]
     },
@@ -506,6 +862,24 @@
           "name": "The Ezra Klein Show",
           "by": "New York Times Opinion",
           "url": "https://feeds.simplecast.com/kEKXbjuJ"
+        },
+        {
+          "id": "today-in-focus",
+          "name": "Today in Focus",
+          "by": "The Guardian",
+          "url": "https://www.theguardian.com/news/series/todayinfocus/podcast.xml"
+        },
+        {
+          "id": "bbc-newscast",
+          "name": "Newscast",
+          "by": "BBC News",
+          "url": "https://podcasts.files.bbci.co.uk/p05299nl.rss"
+        },
+        {
+          "id": "post-reports",
+          "name": "Post Reports",
+          "by": "The Washington Post",
+          "url": "https://podcast.posttv.com/itunes/post-reports.xml"
         }
       ]
     },
@@ -525,6 +899,18 @@
           "name": "The Bill Simmons Podcast",
           "by": "The Ringer",
           "url": "https://feeds.megaphone.fm/the-bill-simmons-podcast"
+        },
+        {
+          "id": "ringer-nba",
+          "name": "The Ringer NBA Show",
+          "by": "The Ringer",
+          "url": "https://feeds.megaphone.fm/the-ringer-nba-show"
+        },
+        {
+          "id": "hoop-collective",
+          "name": "The Hoop Collective",
+          "by": "Brian Windhorst, ESPN",
+          "url": "https://feeds.megaphone.fm/ESP4033296397"
         }
       ]
     }

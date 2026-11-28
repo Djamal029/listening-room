@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="minuit">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Listening Room</title>
+<meta name="description" content="Free podcasts in English, sorted by theme, with a player built for listening practice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Crect x='7' y='13' width='3' height='6' rx='1.5' fill='%23c6f432'/%3E%3Crect x='12.5' y='9' width='3' height='14' rx='1.5' fill='%23c6f432'/%3E%3Crect x='18' y='6' width='3' height='20' rx='1.5' fill='%23c6f432'/%3E%3Crect x='23.5' y='11' width='3' height='10' rx='1.5' fill='%23c6f432'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <a class="brand" href="#/" id="brand"><b>Listening <em>Room</em></b><span>Free podcasts in English, for listening practice</span></a>
+    <div class="mast-tools">
+      <div class="today" aria-live="polite">
+        <span><b class="num" id="today-min">0</b> min today</span>
+        <span class="meter" title="Daily goal: 20 minutes"><i id="goal-bar"></i></span>
+        <span><b class="num" id="streak">0</b> day streak</span>
+      </div>
+      <div class="themes" role="group" aria-label="Colour theme">
+        <button type="button" class="sw-theme" data-set-theme="minuit" aria-label="Minuit theme: black, white, lime" title="Minuit"><i style="--a:#0b0b0c;--b:#ffffff;--c:#c6f432"></i></button>
+        <button type="button" class="sw-theme" data-set-theme="marine" aria-label="Marine theme: navy, cream, coral" title="Marine"><i style="--a:#14213d;--b:#f4ede0;--c:#ff6b5b"></i></button>
+        <button type="button" class="sw-theme" data-set-theme="foret" aria-label="Forest theme: green, sand, violet" title="Forêt"><i style="--a:#1f3d2b;--b:#e8dcc4;--c:#8b5cf6"></i></button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-tab="library">Library</a>
+      <a href="#/vocabulary" data-tab="vocabulary">My vocabulary</a>
+      <a href="#/method" data-tab="method">How to practise</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="foot"><div class="foot-in" id="foot">Audio is streamed directly from each publisher. All podcasts listed are free to the public.</div></footer>
+
+<div class="player" id="player" hidden>
+  <div class="player-in">
+    <div class="p-info">
+      <img class="p-cover" id="p-cover" alt="">
+      <div class="p-text"><div class="p-title" id="p-title"></div><div class="p-show" id="p-show"></div></div>
+    </div>
+    <div class="p-controls">
+      <button class="pbtn" id="back5" type="button" title="Back 5 s (Left arrow)" aria-label="Back 5 seconds"><span class="num">−5</span></button>
+      <button class="pbtn play" id="play" type="button" title="Play or pause (Space)" aria-label="Play or pause">
+        <svg viewBox="0 0 24 24" class="i-play" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg viewBox="0 0 24 24" class="i-pause" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button class="pbtn" id="fwd5" type="button" title="Forward 5 s (Right arrow)" aria-label="Forward 5 seconds"><span class="num">+5</span></button>
+    </div>
+    <div class="p-seek">
+      <span class="time num" id="t-cur">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
+      <span class="time num" id="t-dur">0:00</span>
+    </div>
+    <div class="p-tools">
+      <label class="speed"><span>Speed</span>
+        <select id="speed" aria-label="Playback speed">
+          <option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="0.9">0.9×</option>
+          <option value="1" selected>1×</option><option value="1.1">1.1×</option><option value="1.25">1.25×</option>
+        </select>
+      </label>
+      <div class="loop" role="group" aria-label="Repeat a passage">
+        <button class="pbtn sm" id="loop-a" type="button" title="Loop start (A)">A</button>
+        <button class="pbtn sm" id="loop-b" type="button" title="Loop end (B)">B</button>
+        <button class="pbtn sm" id="loop-x" type="button" title="Clear loop (L)" disabled>×</button>
+        <span class="loop-state num" id="loop-state"></span>
+      </div>
+    </div>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
