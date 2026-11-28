@@ -558,6 +558,40 @@
         "formula 1",
         "running"
       ]
+    },
+    "misc": {
+      "title": "Various",
+      "hint": "Everything else: hobbies, games, how-to, self-improvement, music talk, TV and more.",
+      "fyyd_categories": [
+        119,
+        120,
+        121,
+        123,
+        142,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        154,
+        152,
+        206,
+        210,
+        140
+      ],
+      "terms": [
+        "interview podcast",
+        "how to",
+        "hobby",
+        "self improvement",
+        "general knowledge",
+        "trivia"
+      ],
+      "filters": {
+        "min_episodes": 20
+      }
     }
   }
 }

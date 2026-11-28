@@ -6569,6 +6569,253 @@
           "added": "2026-11-28"
         }
       ]
+    },
+    {
+      "id": "misc",
+      "title": "Various",
+      "hint": "Everything else: hobbies, games, how-to, self-improvement, music talk, TV and more.",
+      "feeds": [
+        {
+          "id": "the-how-to-podcast-series-podcast-co-hos",
+          "name": "The How To Podcast Series - Podcast Co-Hosts, Practical Podcasting Tips, and Pod",
+          "by": "Dave Campbell - Podcast Coach, Cheerleader and Podcast Community Advocate",
+          "url": "https://anchor.fm/s/83dfe46c/podcast/rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "daily-positive-motivation",
+          "name": "Daily Positive Motivation",
+          "by": "SoundM",
+          "url": "https://feed.podbean.com/snscoirunet/feed.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "how-to-be-a-better-human",
+          "name": "How to Be a Better Human",
+          "by": "TED",
+          "url": "https://feeds.feedburner.com/HowToBeABetterHuman",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "smarter-podcasting-how-to-use-podcasting",
+          "name": "Smarter Podcasting: How To Use Podcasting For Business Growth",
+          "by": "Seven Million Bikes Podcasts",
+          "url": "https://rss.buzzsprout.com/2220199.rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "are-you-quizzing-me",
+          "name": "Are You Quizzing Me?",
+          "by": "Vineeth Nair and Aditya Kashyap",
+          "url": "https://anchor.fm/s/d7afa960/podcast/rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "backseat-trivia-rumble-trivia-for-kids-f",
+          "name": "Backseat Trivia Rumble – Trivia for Kids, Family Quiz & Travel Games",
+          "by": "Backseat Trivia Rumble | Family Entertainment & Kids Trivia",
+          "url": "https://media.rss.com/backseat-trivia-rumble-family-kids/feed.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "interview-podcast-echoes",
+          "name": "Interview Podcast – Echoes",
+          "by": "Interview Podcast – Echoes",
+          "url": "https://echoes.org/category/program-highlights/interviews/feed/",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "prx-echoes-interview-podcast",
+          "name": "PRX: Echoes Interview Podcast",
+          "by": "PRX: Echoes Interview Podcast",
+          "url": "https://echoes.org/feed/podcast",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "game-scoop",
+          "name": "Game Scoop!",
+          "by": "IGN & Geek Media",
+          "url": "https://feeds.megaphone.fm/gamescoop",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "for-the-girls",
+          "name": "For The Girls",
+          "by": "Victoria Perciballi",
+          "url": "https://feeds.redcircle.com/9ef13c6a-a141-47c1-8b78-588d7be91d91",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "tony-jones-show",
+          "name": "Tony Jones Show",
+          "by": "RI Free Radio",
+          "url": "https://www.spreaker.com/show/277123/episodes/feed",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "foundations-of-amateur-radio",
+          "name": "Foundations of Amateur Radio",
+          "by": "Onno (VK6FLAB)",
+          "url": "http://podcasts.itmaze.com.au/foundations/feed.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "triple-m-rock",
+          "name": "Triple M Rock",
+          "by": "Triple M",
+          "url": "https://www.omnycontent.com/d/playlist/566281f8-200e-4c9f-8378-a4870055423b/491f6788-8299-427d-949a-a4df004e8675/e7622683-d360-444b-9fc9-a4df004ec432/podcast.rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "for-you-from-eve",
+          "name": "For You From Eve",
+          "by": "For You From Eve",
+          "url": "https://rss.art19.com/for-you-from-eve",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "the-spiel",
+          "name": "The Spiel",
+          "by": "Stephen Conway",
+          "url": "https://www.thespiel.net/feed.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "talking-metal",
+          "name": "Talking Metal",
+          "by": "Talking Metal",
+          "url": "https://rss.art19.com/talking-metal",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "the-incomparable-game-show",
+          "name": "The Incomparable Game Show",
+          "by": "The Incomparable",
+          "url": "https://feeds.theincomparable.com/gameshow",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "brink-of-reality-australian-survivor-pod",
+          "name": "Brink Of Reality | Australian Survivor Podcast",
+          "by": "Ryan Brink",
+          "url": "https://feeds.acast.com/public/shows/6697582d95ba0dafbf034610",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "how-to-survive-the-end-of-the-world",
+          "name": "How to Survive the End of the World",
+          "by": "How to Survive the End of the World",
+          "url": "https://anchor.fm/s/1d2e26fc/podcast/rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "peerview-oncology-hematology-cme-cne-cpe",
+          "name": "PeerView Oncology & Hematology CME/CNE/CPE Audio Podcast",
+          "by": "PVI, PeerView Institute for Medical Education",
+          "url": "https://c.peerview.com/podcast/xml/oncology_audio.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "toofatlardies-oddcast",
+          "name": "TooFatLardies Oddcast",
+          "by": "TooFatLardies",
+          "url": "https://toofatlardies.libsyn.com/rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "peerview-family-medicine-general-practic",
+          "name": "PeerView Family Medicine & General Practice CME/CNE/CPE Audio Podcast",
+          "by": "PVI, PeerView Institute for Medical Education",
+          "url": "https://c.peerview.com/podcast/xml/primarycare_audio.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "peervoice-internal-medicine-audio",
+          "name": "PeerVoice Internal Medicine Audio",
+          "by": "PeerVoice",
+          "url": "https://c.peervoice.com/podcast/xml/internal_medicine_audio.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "mtggoldfish-podcast",
+          "name": "MTGGoldfish Podcast",
+          "by": "MTGGoldfish",
+          "url": "https://www.mtggoldfish.com/podcasts/feed.rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "the-sharegiving-secret-how-to-survive-fa",
+          "name": "The Sharegiving Secret: How to Survive Family Caregiving",
+          "by": "Deborah Greenhut, PH.D.",
+          "url": "https://feeds.captivate.fm/the-sharegiving-secret/",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "ken-and-robin-talk-about-stuff",
+          "name": "Ken and Robin Talk About Stuff",
+          "by": "Kenneth Hite and Robin D Laws",
+          "url": "https://www.kenandrobintalkaboutstuff.com/index.php/feed/",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "the-minimalists",
+          "name": "The Minimalists",
+          "by": "Joshua Fields Millburn, Ryan Nicodemus, T.K. Coleman",
+          "url": "https://theminimalists.libsyn.com/rss",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "pop-shop-podcast",
+          "name": "Pop Shop Podcast",
+          "by": "Billboard",
+          "url": "https://feeds.megaphone.fm/PMC1900238962",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "wdw-mainstreet",
+          "name": "WDW MainStreet",
+          "by": "Doug Davis",
+          "url": "https://WDWMainStreet.podbean.com/feed.xml",
+          "auto": true,
+          "added": "2026-11-28"
+        },
+        {
+          "id": "adventure-rider-radio-motorcycle-podcast",
+          "name": "Adventure Rider Radio – Motorcycle Podcast",
+          "by": "Adventure Rider Radio | Adventure Motorcycling",
+          "url": "https://feeds.transistor.fm/adventure-rider-radio",
+          "auto": true,
+          "added": "2026-11-28"
+        }
+      ]
     }
   ]
 }
