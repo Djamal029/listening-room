@@ -1,6 +1,6 @@
 /* Listening Room: free podcasts in English, with a player built for listening practice.
    Static site: the episode lists come from data/*.json, rebuilt every day by build.py.
-   Personal progress (positions, minutes, notes) stays in this browser. */
+   Personal progress (positions, minutes) stays in this browser. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,7 +14,7 @@
     set(k, v) { try { localStorage.setItem("lr:" + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
   };
   const state = {
-    pos: store.get("pos", {}), done: store.get("done", {}), notes: store.get("notes", {}),
+    pos: store.get("pos", {}), done: store.get("done", {}), 
     minutes: store.get("minutes", {}), speed: store.get("speed", 1), last: store.get("last", null),
   };
   const save = (k) => store.set(k, state[k]);
@@ -81,11 +81,10 @@
     const h = location.hash.replace(/^#\/?/, "");
     const [page, arg] = h.split("/");
     $$(".tabs a").forEach((a) => a.toggleAttribute("aria-current", false));
-    const tab = page === "vocabulary" ? "vocabulary" : page === "method" ? "method" : "library";
+    const tab = page === "method" ? "method" : "library";
     $(`.tabs a[data-tab="${tab}"]`).setAttribute("aria-current", "page");
     try {
       if (page === "p" && arg) await renderPodcast(decodeURIComponent(arg));
-      else if (page === "vocabulary") renderVocab();
       else if (page === "method") renderMethod();
       else await renderLibrary();
     } catch (e) {
@@ -107,7 +106,7 @@
       <section class="intro">
         <div>
           <h1>Train your ear on <em>real</em> English.</h1>
-          <p class="lede">Learn English easily with subjects that speak to you: statistics, machine learning, medicine, finance, consulting, communication, sport and more, at native speed. Slow them down, follow the live transcript word by word, repeat a sentence until you catch every word, and keep the new vocabulary.</p>
+          <p class="lede">Learn English easily with subjects that speak to you: statistics, machine learning, medicine, finance, consulting, communication, sport and more, at native speed. Slow them down, follow the live transcript word by word and repeat a sentence until you catch every word.</p>
         </div>
         <div class="figures">
           <div class="figure"><b>${live.length}</b><span>podcasts</span></div>
@@ -202,7 +201,6 @@
   function episode(ep, i) {
     const pos = state.pos[ep.id] || 0;
     const pct = ep.duration ? Math.min(100, (pos / ep.duration) * 100) : 0;
-    const note = state.notes[ep.id]?.text || "";
     const transcriptHint = /bbc\.co/.test(ep.link) ? " · transcript" : "";
     return `
       <li class="card ep" data-i="${i}">
@@ -215,7 +213,6 @@
               ${ep.duration ? `<span>${length(ep.duration)}</span>` : ""}
               ${state.done[ep.id] ? `<span class="tag new">listened</span>` : pos > 5 ? `<span class="bar" title="${clock(pos)}"><i style="width:${pct}%"></i></span>` : ""}
               ${ep.tr ? `<span class="tag tr">live transcript</span>` : ""}
-              ${note ? `<span class="tag archive">notes</span>` : ""}
             </div>
           </div>
           <span class="ep-chev" aria-hidden="true">›</span>
@@ -228,11 +225,6 @@
             <button class="btn sm toggle-done" type="button">${state.done[ep.id] ? "Mark as not listened" : "Mark as listened"}</button>
           </div>
           <div class="ep-desc">${esc(ep.description)}</div>
-          <div class="notes">
-            <label for="n-${i}">My notes and new words</label>
-            <textarea id="n-${i}" placeholder="to grapple with (something): to try hard to deal with a difficult problem">${esc(note)}</textarea>
-            <small>Saved in this browser. All notes are gathered in “My vocabulary”.</small>
-          </div>
         </div>
       </li>`;
   }
@@ -246,16 +238,6 @@
       if (state.done[ep.id]) delete state.done[ep.id]; else state.done[ep.id] = true;
       save("done"); redrawEpisode(+li.dataset.i);
     });
-    let timer = 0;
-    $("textarea", li).addEventListener("input", (e) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        const text = e.target.value.trim();
-        if (text) state.notes[ep.id] = { text, title: ep.title, show: currentFeed.name, feed: currentFeed.id, date: ep.date, link: ep.link };
-        else delete state.notes[ep.id];
-        save("notes");
-      }, 400);
-    });
   }
 
   function redrawEpisode(i) {
@@ -267,31 +249,6 @@
     markPlaying();
   }
 
-  // ---------- vocabulary ----------
-  function renderVocab() {
-    currentFeed = null;
-    const items = Object.values(state.notes).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    main.innerHTML = `
-      <div class="page-head">
-        <h1>My <em>vocabulary</em></h1>
-        ${items.length ? `<button class="btn" type="button" id="export">Download as text</button>` : ""}
-      </div>
-      <section class="vocab">${items.length ? items.map((n) => `
-        <article class="card">
-          <h3>${esc(n.title)}</h3>
-          <div class="src">${esc(n.show)}${n.date ? " · " + esc(longDate(n.date)) : ""}${n.feed ? ` · <a href="#/p/${encodeURIComponent(n.feed)}">open podcast</a>` : ""}</div>
-          <pre>${esc(n.text)}</pre>
-        </article>`).join("") : `<div class="empty">No notes yet. Open an episode, write the words you did not know, and they will appear here.</div>`}
-      </section>`;
-    $("#export")?.addEventListener("click", () => {
-      const txt = items.map((n) => `${n.title} (${n.show}${n.date ? ", " + n.date : ""})\n${n.text}\n`).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" }));
-      a.download = `my-english-vocabulary-${dayKey()}.txt`;
-      a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    });
-  }
-
   // ---------- method ----------
   function renderMethod() {
     currentFeed = null;
@@ -301,7 +258,7 @@
         <article class="card"><h3>Listen once</h3><p>Play the episode without stopping. Aim for the general idea, not every word. Start with Learner English if native speed feels too fast.</p></article>
         <article class="card"><h3>Slow it down</h3><p>Set the speed to 0.9× or 0.85×. The voice stays natural, and you hear the linking between words.</p></article>
         <article class="card"><h3>Loop a sentence</h3><p>Press <kbd>A</kbd> where a hard sentence starts and <kbd>B</kbd> where it ends. It repeats until you clear it. Say it aloud with the speaker: this is shadowing.</p></article>
-        <article class="card"><h3>Keep the words</h3><p>Write new expressions in the episode notes with a short definition. Review them in My vocabulary, or download them.</p></article>
+        <article class="card"><h3>Read along</h3><p>On podcasts marked “live transcript”, open the transcript: each word lights up as it is spoken, and a click on a word replays it.</p></article>
         <article class="card"><h3>Check the text</h3><p>BBC Learning English episode pages carry a full transcript, and some podcasts publish one in the feed. Read it after listening, not before.</p></article>
         <article class="card"><h3>Little and often</h3><p>Twenty minutes a day beats two hours on Sunday. The counter at the top tracks your minutes and your streak.</p></article>
       </section>

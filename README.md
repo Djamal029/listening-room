@@ -1,15 +1,15 @@
 # Listening Room
 
-Free podcasts in English, sorted by theme, with a player built for listening practice: speed control, 5-second jumps, an A-B loop to repeat a sentence, notes per episode, and a daily minutes counter.
+Free podcasts in English, sorted by theme, with a player built for listening practice: speed control, 5-second jumps, an A-B loop to repeat a sentence, live word-by-word transcripts, and a daily minutes counter.
 
-About 140 podcasts in 14 themes: learner English, statistics and causal inference, data science and programming, machine learning and AI, pharma and medicine, finance, economics, business, work and careers, science, psychology and health, history and culture, news, and sport.
+About 160 podcasts in 16 themes: learner English, statistics and causal inference, data science and programming, machine learning and AI, pharma and medicine, finance, economics, business, consulting and strategy, communication and public speaking, work and careers, science, psychology and health, history and culture, news, and sport.
 
 ## How it works
 
 - `feeds.json` lists the podcasts (public RSS feeds only).
 - `build.py` reads every feed and writes `site/data/overview.json` and one `site/data/feeds/<id>.json` per podcast.
 - `site/` is a static site (HTML, CSS, JavaScript, no framework). Audio is streamed from each publisher.
-- Personal progress (positions, minutes, notes) is stored in the browser that uses the site.
+- Personal progress (positions, minutes) is stored in the browser that uses the site.
 
 ## Publish on GitHub Pages
 
