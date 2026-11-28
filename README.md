@@ -37,3 +37,7 @@ Add an entry to the right group in `feeds.json`:
 ```
 
 Then run `python build.py`. Feeds that fail are listed at the end of the build and simply hidden from the site.
+
+## Licence
+
+All rights reserved (see [LICENSE](LICENSE)). The published site may be used freely for personal English practice; the code may not be copied, modified or redistributed without permission. Podcast audio, artwork and transcripts belong to their publishers.
