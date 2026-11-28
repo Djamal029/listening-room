@@ -1,10 +1,9 @@
 /* Listening Room: free podcasts in English, with a player built for listening practice.
    Static site: the episode lists come from data/*.json, rebuilt every day by build.py.
-   Personal progress (positions, minutes) stays in this browser. */
+   Personal progress (positions) stays in this browser. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const GOAL_MIN = 20;
   const ARCHIVE_DAYS = 365;
   const main = $("#main");
 
@@ -15,7 +14,7 @@
   };
   const state = {
     pos: store.get("pos", {}), done: store.get("done", {}), trAuto: store.get("trAuto", true), 
-    minutes: store.get("minutes", {}), speed: store.get("speed", 1), last: store.get("last", null),
+    speed: store.get("speed", 1), last: store.get("last", null),
   };
   const save = (k) => store.set(k, state[k]);
 
@@ -27,7 +26,6 @@
     return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
   };
   const length = (t) => !t ? "" : t >= 3600 ? `${Math.floor(t / 3600)} h ${String(Math.round((t % 3600) / 60)).padStart(2, "0")}` : `${Math.max(1, Math.round(t / 60))} min`;
-  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const longDate = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
   const age = (iso) => iso ? Math.floor((Date.now() - new Date(iso + "T12:00:00")) / 864e5) : null;
   const status = (iso) => {
@@ -63,15 +61,23 @@
     return feedCache[id];
   }
 
-  // ---------- daily figures ----------
-  function renderToday() {
-    const today = Math.floor((state.minutes[dayKey()] || 0) / 60);
-    $("#today-min").textContent = today;
-    $("#goal-bar").style.width = Math.min(100, (today / GOAL_MIN) * 100) + "%";
-    let streak = 0; const d = new Date();
-    if ((state.minutes[dayKey(d)] || 0) < 60) d.setDate(d.getDate() - 1);
-    while ((state.minutes[dayKey(d)] || 0) >= 60) { streak++; d.setDate(d.getDate() - 1); }
-    $("#streak").textContent = streak;
+  // ---------- visitor counter ----------
+  // A website cannot read a visitor's MAC address. Each browser is counted once, on its first visit,
+  // with the free public counter abacus.jasoncameron.dev (no cookie, no personal data stored by this site).
+  const COUNTER = "https://abacus.jasoncameron.dev";
+  const COUNTER_KEY = "listening-room-djamal029/visitors";
+  async function renderVisitors() {
+    const el = $("#visitors");
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.protocol === "file:";
+    const isNew = !store.get("counted", false) && !navigator.webdriver && !local;
+    try {
+      const r = await fetch(`${COUNTER}/${isNew ? "hit" : "get"}/${COUNTER_KEY}`);
+      if (!r.ok) throw new Error();
+      const { value } = await r.json();
+      if (isNew) store.set("counted", true);
+      el.textContent = Number(value).toLocaleString("en-GB");
+      el.closest(".visitors").hidden = false;
+    } catch { /* counter unavailable: show nothing */ }
   }
 
   // ---------- routing ----------
@@ -260,7 +266,7 @@
         <article class="card"><h3>Loop a sentence</h3><p>Press <kbd>A</kbd> where a hard sentence starts and <kbd>B</kbd> where it ends. It repeats until you clear it. Say it aloud with the speaker: this is shadowing.</p></article>
         <article class="card"><h3>Read along</h3><p>On podcasts marked “live transcript”, open the transcript: each word lights up as it is spoken, and a click on a word replays it.</p></article>
         <article class="card"><h3>Check the text</h3><p>BBC Learning English episode pages carry a full transcript, and some podcasts publish one in the feed. Read it after listening, not before.</p></article>
-        <article class="card"><h3>Little and often</h3><p>Twenty minutes a day beats two hours on Sunday. The counter at the top tracks your minutes and your streak.</p></article>
+        <article class="card"><h3>Little and often</h3><p>Twenty minutes a day beats two hours on Sunday. The site remembers where you stopped in each episode.</p></article>
       </section>
       <section class="card keys">
         <span><kbd>Space</kbd> play or pause</span>
@@ -319,7 +325,6 @@
 
   function persist() {
     if (playing && isFinite(audio.currentTime) && audio.currentTime > 5) { state.pos[playing.ep.id] = Math.floor(audio.currentTime); save("pos"); }
-    save("minutes"); renderToday();
   }
   audio.addEventListener("play", () => { player.classList.add("is-playing"); lastT = null; });
   audio.addEventListener("pause", () => { player.classList.remove("is-playing"); persist(); });
@@ -336,10 +341,6 @@
     $("#t-cur").textContent = clock(t);
     syncTranscript(t);
     if (!seeking && audio.duration) $("#seek").value = Math.round((t / audio.duration) * 1000);
-    if (!audio.paused && lastT !== null) {
-      const dt = t - lastT;
-      if (dt > 0 && dt < 2) { const k = dayKey(); state.minutes[k] = (state.minutes[k] || 0) + dt / (audio.playbackRate || 1); }
-    }
     lastT = t;
     if (++tick % 20 === 0) persist();
   });
@@ -491,7 +492,7 @@
     if (follow) { userScrollAt = 0; syncTranscript(audio.currentTime, true); }
   });
 
-  renderToday();
+  renderVisitors();
   loopUI();
   route();
 })();

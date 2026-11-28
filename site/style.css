@@ -252,3 +252,5 @@ body.has-tr { padding-bottom: calc(96px + min(54vh, 520px)); }
 .w.now { color: var(--on-accent); background: var(--accent-fill, var(--accent)); font-weight: 700; border-radius: 5px; box-shadow: 0 0 0 3px var(--accent-fill, var(--accent)); }
 .tr-btn:disabled { opacity: .45; }
 @media (max-width: 760px) { .tr-panel { height: 48vh; } .tr-tools .btn { padding: 5px 10px; } #tr-follow { display: none; } }
+.visitors { font-size: 13px; color: var(--muted); }
+.visitors b { color: var(--ink); font-size: 15px; font-weight: 600; margin-right: 4px; }
