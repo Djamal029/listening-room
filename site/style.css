@@ -241,3 +241,14 @@ body.has-tr { padding-bottom: calc(96px + min(46vh, 440px)); }
 .show-tags { display: flex; flex-wrap: wrap; gap: 2px 10px; }
 .foot-in { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
 .foot-in a { color: var(--accent); }
+
+/* ---------- live transcript, stronger highlighting ---------- */
+.tr-panel { height: min(54vh, 520px); }
+body.has-tr { padding-bottom: calc(96px + min(54vh, 520px)); }
+.tl { color: color-mix(in srgb, var(--ink) 40%, transparent); padding: 8px 14px; margin: 0 0 6px; border-left: 3px solid transparent; border-radius: 10px; transition: background-color .25s ease, border-color .25s ease; }
+.tl .sp { color: var(--muted); }
+.tl.live { background: var(--sheet); border-left-color: var(--accent-fill, var(--accent)); color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.w.said { color: var(--ink); }
+.w.now { color: var(--on-accent); background: var(--accent-fill, var(--accent)); font-weight: 700; border-radius: 5px; box-shadow: 0 0 0 3px var(--accent-fill, var(--accent)); }
+.tr-btn:disabled { opacity: .45; }
+@media (max-width: 760px) { .tr-panel { height: 48vh; } .tr-tools .btn { padding: 5px 10px; } #tr-follow { display: none; } }

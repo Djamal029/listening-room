@@ -14,7 +14,7 @@
     set(k, v) { try { localStorage.setItem("lr:" + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
   };
   const state = {
-    pos: store.get("pos", {}), done: store.get("done", {}), 
+    pos: store.get("pos", {}), done: store.get("done", {}), trAuto: store.get("trAuto", true), 
     minutes: store.get("minutes", {}), speed: store.get("speed", 1), last: store.get("last", null),
   };
   const save = (k) => store.set(k, state[k]);
@@ -221,7 +221,7 @@
           <div class="ep-links">
             ${ep.tr ? `<button class="btn sm primary follow-tr" type="button">Listen with the transcript</button>` : ""}
             ${ep.link ? `<a class="btn sm" href="${esc(ep.link)}" target="_blank" rel="noopener">Episode page${transcriptHint}</a>` : ""}
-            ${ep.transcript ? `<a class="btn sm" href="${esc(ep.transcript)}" target="_blank" rel="noopener">Transcript</a>` : ""}
+            ${ep.transcript && !ep.tr ? `<a class="btn sm" href="${esc(ep.transcript)}" target="_blank" rel="noopener">Text transcript (publisher)</a>` : ""}
             <button class="btn sm toggle-done" type="button">${state.done[ep.id] ? "Mark as not listened" : "Mark as listened"}</button>
           </div>
           <div class="ep-desc">${esc(ep.description)}</div>
@@ -288,10 +288,14 @@
       document.body.classList.add("has-player");
       state.last = { ep, show: show.name, feed: show.id, cover: show.image || "" }; save("last");
       transcript = null;
-      $("#tr-btn").hidden = !ep.tr;
-      if (!ep.tr) closeTranscript();
-      else if (!$("#tr-panel").hidden) loadTranscript();
+      const tb = $("#tr-btn");
+      tb.hidden = false;
+      tb.disabled = !ep.tr;
+      tb.textContent = ep.tr ? "Transcript" : "No live transcript";
+      tb.title = ep.tr ? "Show the live transcript (T)" : "This episode has no time-coded transcript";
       sizePlayer();
+      if (!ep.tr) closeTranscript();
+      else if (state.trAuto || !panel.hidden) openTranscript();
     }
     audio.playbackRate = state.speed;
     audio.play().catch(() => {});
@@ -360,6 +364,8 @@
     else if (k === "a") setA();
     else if (k === "b") setB();
     else if (k === "l") clearLoop();
+    else if (k === "r") repeatLine();
+    else if (k === "t" && playing?.ep.tr) (panel.hidden ? openTranscript(true) : closeTranscript(true));
   });
   window.addEventListener("pagehide", persist);
 
@@ -433,7 +439,7 @@
     if (i >= 0) wordEls[i].classList.add("now");
     nowIdx = i;
     if (follow && i >= 0 && Date.now() - userScrollAt > 4000) {
-      const el = wordEls[i], top = el.offsetTop - body.clientHeight * 0.35;
+      const el = wordEls[i], top = el.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - body.clientHeight * 0.3;
       if (Math.abs(body.scrollTop - top) > 24) body.scrollTo({ top });
     }
   }
@@ -447,21 +453,38 @@
   });
   ["wheel", "touchmove"].forEach((ev) => body.addEventListener(ev, () => (userScrollAt = Date.now()), { passive: true }));
 
-  function openTranscript() {
+  function openTranscript(byUser = false) {
     if (!playing?.ep.tr) return;
+    if (byUser) { state.trAuto = true; save("trAuto"); }
     panel.hidden = false;
     document.body.classList.add("has-tr");
     $("#tr-btn").setAttribute("aria-expanded", "true");
     sizePlayer();
     if (!transcript) loadTranscript(); else syncTranscript(audio.currentTime, true);
   }
-  function closeTranscript() {
+  function closeTranscript(byUser = false) {
+    if (byUser) { state.trAuto = false; save("trAuto"); }
     panel.hidden = true;
     document.body.classList.remove("has-tr");
     $("#tr-btn").setAttribute("aria-expanded", "false");
   }
-  $("#tr-btn").addEventListener("click", () => (panel.hidden ? openTranscript() : closeTranscript()));
-  $("#tr-close").addEventListener("click", closeTranscript);
+  $("#tr-btn").addEventListener("click", () => (panel.hidden ? openTranscript(true) : closeTranscript(true)));
+  $("#tr-close").addEventListener("click", () => closeTranscript(true));
+  $("#tr-repeat").addEventListener("click", repeatLine);
+  audio.addEventListener("seeked", () => syncTranscript(audio.currentTime, true));
+
+  // Replays the sentence being spoken (from the first word of the current line)
+  function repeatLine() {
+    if (!playing) return;
+    if (transcript && liveLine >= 0) {
+      const first = lineOf.indexOf(liveLine);
+      audio.currentTime = Math.max(0, words[first] - 0.15);
+    } else {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    }
+    lastT = null;
+    if (audio.paused) audio.play().catch(() => {});
+  }
   $("#tr-follow").addEventListener("click", (e) => {
     follow = !follow;
     e.currentTarget.setAttribute("aria-pressed", String(follow));
