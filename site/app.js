@@ -84,6 +84,7 @@
   // ---------- routing ----------
   let currentFeed = null;
   let theme = "all", query = "";
+  let onlyTr = store.get("onlyTr", false), epOnlyTr = false;
   async function route() {
     const h = location.hash.replace(/^#\/?/, "");
     const [page, arg] = h.split("/");
@@ -131,15 +132,22 @@
       </button>` : ""}
       <section class="finder">
         <input class="field" id="q" type="search" placeholder="Search a podcast, a host or a topic" value="${esc(query)}" autocomplete="off" aria-label="Search podcasts">
+        <div class="pill-row">
+          <button class="pill toggle" type="button" id="only-tr" aria-pressed="${onlyTr}"><span class="box" aria-hidden="true"></span>Only podcasts with a live transcript<span class="num">${live.filter((f) => f.tr).length}</span></button>
+        </div>
         <div class="pill-row" role="group" aria-label="Themes">
           <button class="pill" type="button" data-theme="all" aria-pressed="${theme === "all"}">All<span class="num">${live.length}</span></button>
-          <button class="pill" type="button" data-theme="tr" aria-pressed="${theme === "tr"}">With live transcript<span class="num">${live.filter((f) => f.tr).length}</span></button>
           ${ov.groups.filter((g) => g.feeds.some((f) => f.ok)).map((g) => `<button class="pill" type="button" data-theme="${g.id}" aria-pressed="${theme === g.id}">${esc(g.title)}<span class="num">${g.feeds.filter((f) => f.ok).length}</span></button>`).join("")}
         </div>
       </section>
       <div id="shelves"></div>`;
     $("#resume")?.addEventListener("click", () => play(last.ep, { name: last.show, id: last.feed, image: last.cover }));
     $("#q").addEventListener("input", (e) => { query = e.target.value; renderShelves(); });
+    $("#only-tr").addEventListener("click", (e) => {
+      onlyTr = !onlyTr; store.set("onlyTr", onlyTr);
+      e.currentTarget.setAttribute("aria-pressed", String(onlyTr));
+      renderShelves();
+    });
     $$(".pill[data-theme]").forEach((b) => b.addEventListener("click", () => {
       theme = b.dataset.theme;
       $$(".pill[data-theme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -151,14 +159,14 @@
   // Long themes show their first podcasts only, until "Show all" is pressed (or a theme or a search is chosen)
   const SHELF = 12;
   const expanded = new Set();
-  const collapse = (g, feeds) => theme === "all" && !query.trim() && !expanded.has(g.id) && feeds.length > SHELF + 2;
+  const collapse = (g, feeds) => theme === "all" && !query.trim() && !onlyTr && !expanded.has(g.id) && feeds.length > SHELF + 2;
 
   function renderShelves() {
     const q = query.trim().toLowerCase();
     const html = overview.groups
-      .filter((g) => theme === "all" || theme === "tr" || g.id === theme)
+      .filter((g) => theme === "all" || g.id === theme)
       .map((g) => {
-        const feeds = g.feeds.filter((f) => f.ok && (theme !== "tr" || f.tr) && (!q || `${f.name} ${f.by} ${g.title}`.toLowerCase().includes(q)));
+        const feeds = g.feeds.filter((f) => f.ok && (!onlyTr || f.tr) && (!q || `${f.name} ${f.by} ${g.title}`.toLowerCase().includes(q)));
         if (!feeds.length) return "";
         return `
           <section class="shelf">
@@ -207,8 +215,16 @@
           </div>
         </div>
       </header>
+      ${data.episodes.some((e) => e.tr) ? `<div class="pill-row"><button class="pill toggle" type="button" id="ep-only-tr" aria-pressed="${epOnlyTr}"><span class="box" aria-hidden="true"></span>Only episodes with a live transcript<span class="num">${data.episodes.filter((e) => e.tr).length}</span></button></div>` : ""}
       <ul class="eps">${data.episodes.map(episode).join("")}</ul>`;
     $$(".ep").forEach(bindEpisode);
+    const applyEpFilter = () => $$(".ep").forEach((li) => { li.hidden = epOnlyTr && !currentFeed.episodes[+li.dataset.i].tr; });
+    $("#ep-only-tr")?.addEventListener("click", (e) => {
+      epOnlyTr = !epOnlyTr;
+      e.currentTarget.setAttribute("aria-pressed", String(epOnlyTr));
+      applyEpFilter();
+    });
+    applyEpFilter();
     markPlaying();
   }
 
