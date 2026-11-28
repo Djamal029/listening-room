@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Listening Room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5f5b'/%3E%3Cpath d='M9 19v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23f5f2ea' stroke-width='2.4' stroke-linecap='round'/%3E%3Crect x='7' y='18' width='5' height='7' rx='2' fill='%23f5f2ea'/%3E%3Crect x='20' y='18' width='5' height='7' rx='2' fill='%23f5f2ea'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
@@ -11,10 +12,10 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <span class="brand-name">Listening Room</span>
+  <button class="brand" id="home-btn" type="button" aria-label="Home">
+    <span class="brand-name">Listening <em>Room</em></span>
     <span class="brand-sub">Real podcasts, free, for English practice</span>
-  </div>
+  </button>
   <nav class="tabs" aria-label="Views">
     <button class="tab is-active" data-view="library" type="button">Podcasts</button>
     <button class="tab" data-view="vocab" type="button">My vocabulary</button>
@@ -27,20 +28,11 @@
 </header>
 
 <div class="layout" id="view-library">
-  <aside class="side" id="side" aria-label="Podcasts"></aside>
-  <main class="main" id="main">
-    <div class="empty">
-      <h1>Pick a podcast on the left</h1>
-      <p>Start with <strong>6 Minute English</strong> if you want clear, slower English with the vocabulary explained. Move to news and science shows when 0.9x feels comfortable.</p>
-      <h2>How to practise</h2>
-      <ol class="method">
-        <li><strong>Listen once</strong> without stopping, just for the general idea.</li>
-        <li><strong>Loop a hard sentence</strong>: press <kbd>A</kbd> at its start and <kbd>B</kbd> at its end, then repeat it aloud (shadowing).</li>
-        <li><strong>Write new words</strong> in the notes of the episode. They are collected in <em>My vocabulary</em>.</li>
-        <li><strong>Check the transcript</strong> when the episode page offers one (BBC Learning English always does).</li>
-      </ol>
-    </div>
-  </main>
+  <aside class="side" aria-label="Podcasts">
+    <div class="filter"><input id="filter" type="search" placeholder="Filter podcasts" aria-label="Filter podcasts" autocomplete="off"></div>
+    <div id="side"></div>
+  </aside>
+  <main class="main" id="main"></main>
 </div>
 
 <div class="layout single" id="view-vocab" hidden>
@@ -55,12 +47,12 @@
 
 <footer class="player" id="player" hidden>
   <div class="p-info">
-    <div class="p-title" id="p-title"></div>
-    <div class="p-show" id="p-show"></div>
+    <img class="p-cover" id="p-cover" alt="">
+    <div class="p-text"><div class="p-title" id="p-title"></div><div class="p-show" id="p-show"></div></div>
   </div>
   <div class="p-controls">
     <button class="pbtn" id="back5" type="button" title="Back 5 seconds (Left arrow)" aria-label="Back 5 seconds">−5s</button>
-    <button class="pbtn play" id="play" type="button" title="Play or pause (Space)" aria-label="Play">
+    <button class="pbtn play" id="play" type="button" title="Play or pause (Space)" aria-label="Play or pause">
       <svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg>
       <svg viewBox="0 0 24 24" class="i-pause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
     </button>

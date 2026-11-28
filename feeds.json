@@ -5,45 +5,527 @@
       "title": "Learner English",
       "hint": "Clear voices, slower pace, vocabulary explained. Start here.",
       "feeds": [
-        {"id": "bbc-6min", "name": "6 Minute English", "by": "BBC Learning English", "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss"},
-        {"id": "bbc-conv", "name": "Learning English Conversations", "by": "BBC Learning English", "url": "https://podcasts.files.bbci.co.uk/p02pc9zn.rss"},
-        {"id": "bbc-grammar", "name": "Learning English Grammar", "by": "BBC Learning English", "url": "https://podcasts.files.bbci.co.uk/p02pc9wq.rss"},
-        {"id": "voa", "name": "VOA Learning English (archive)", "by": "Voice of America, last episode March 2025", "url": "https://learningenglish.voanews.com/podcast/?count=20&zoneId=1689"},
-        {"id": "allears", "name": "All Ears English", "by": "All Ears English", "url": "https://feeds.megaphone.fm/allearsenglish"},
-        {"id": "luke", "name": "Luke's English Podcast", "by": "Luke Thompson", "url": "https://teacherluke.libsyn.com/rss"}
+        {
+          "id": "bbc-6min",
+          "name": "6 Minute English",
+          "by": "BBC Learning English",
+          "url": "https://podcasts.files.bbci.co.uk/p02pc9tn.rss"
+        },
+        {
+          "id": "bbc-conv",
+          "name": "Learning English Conversations",
+          "by": "BBC Learning English",
+          "url": "https://podcasts.files.bbci.co.uk/p02pc9zn.rss"
+        },
+        {
+          "id": "bbc-grammar",
+          "name": "Learning English Grammar",
+          "by": "BBC Learning English",
+          "url": "https://podcasts.files.bbci.co.uk/p02pc9wq.rss"
+        },
+        {
+          "id": "allears",
+          "name": "All Ears English",
+          "by": "All Ears English",
+          "url": "https://feeds.megaphone.fm/allearsenglish"
+        },
+        {
+          "id": "luke",
+          "name": "Luke's English Podcast",
+          "by": "Luke Thompson",
+          "url": "https://teacherluke.libsyn.com/rss"
+        },
+        {
+          "id": "voa",
+          "name": "VOA Learning English",
+          "by": "Voice of America",
+          "url": "https://learningenglish.voanews.com/podcast/?count=20&zoneId=1689"
+        },
+        {
+          "id": "grammar-girl",
+          "name": "Grammar Girl",
+          "by": "Mignon Fogarty",
+          "url": "https://feeds.acast.com/public/shows/69c1476c007cdcf83fc0964b"
+        }
       ]
     },
     {
-      "id": "natural",
-      "title": "News and society",
-      "hint": "Native speed, real interviews. Use 0.9x and the loop.",
+      "id": "stats",
+      "title": "Statistics and causal inference",
+      "hint": "Bayesian methods, causal inference, numbers in the news.",
       "feeds": [
-        {"id": "bbc-global", "name": "Global News Podcast", "by": "BBC World Service", "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss"},
-        {"id": "npr-upfirst", "name": "Up First", "by": "NPR", "url": "https://feeds.npr.org/510318/podcast.xml"},
-        {"id": "npr-indicator", "name": "The Indicator", "by": "NPR Planet Money", "url": "https://feeds.npr.org/510325/podcast.xml"},
-        {"id": "npr-planetmoney", "name": "Planet Money", "by": "NPR", "url": "https://feeds.npr.org/510289/podcast.xml"},
-        {"id": "freakonomics", "name": "Freakonomics Radio", "by": "Freakonomics", "url": "https://feeds.simplecast.com/Y8lFbOT4"},
-        {"id": "freshair", "name": "Fresh Air", "by": "NPR", "url": "https://feeds.npr.org/381444908/podcast.xml"}
+        {
+          "id": "lbs",
+          "name": "Learning Bayesian Statistics",
+          "by": "Alexandre Andorra",
+          "url": "https://api.riverside.fm/hosting/iA4hgdZC.rss/"
+        },
+        {
+          "id": "casual-inference",
+          "name": "Casual Inference",
+          "by": "Lucy D'Agostino McGowan and Ellie Murray",
+          "url": "https://anchor.fm/s/10d217dd0/podcast/rss"
+        },
+        {
+          "id": "more-or-less",
+          "name": "More or Less",
+          "by": "BBC Radio 4",
+          "url": "https://podcasts.files.bbci.co.uk/b006qshd.rss"
+        },
+        {
+          "id": "quantitude",
+          "name": "Quantitude",
+          "by": "Greg Hancock and Patrick Curran",
+          "url": "https://rss.buzzsprout.com/639103.rss"
+        },
+        {
+          "id": "dataskeptic",
+          "name": "Data Skeptic",
+          "by": "Kyle Polich",
+          "url": "https://dataskeptic.libsyn.com/rss"
+        },
+        {
+          "id": "linear-digressions",
+          "name": "Linear Digressions",
+          "by": "Katie Malone and Ben Jaffe",
+          "url": "https://feeds.feedburner.com/linear-digressions?format=xml"
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "Machine learning and AI",
+      "hint": "Research interviews, applied ML, the AI industry.",
+      "feeds": [
+        {
+          "id": "twiml",
+          "name": "The TWIML AI Podcast",
+          "by": "Sam Charrington",
+          "url": "https://feeds.megaphone.fm/MLN2155636147"
+        },
+        {
+          "id": "practicalai",
+          "name": "Practical AI",
+          "by": "Changelog",
+          "url": "https://changelog.com/practicalai/feed"
+        },
+        {
+          "id": "superdatascience",
+          "name": "Super Data Science",
+          "by": "Jon Krohn",
+          "url": "https://feeds.megaphone.fm/SUPERDATASCIENCEPTYLTD9836501887"
+        },
+        {
+          "id": "mlst",
+          "name": "Machine Learning Street Talk",
+          "by": "MLST",
+          "url": "https://anchor.fm/s/1e4a0eac/podcast/rss"
+        },
+        {
+          "id": "latent-space",
+          "name": "Latent Space",
+          "by": "Latent.Space",
+          "url": "https://podcast.latent.space/feed.xml"
+        },
+        {
+          "id": "gradient",
+          "name": "The Gradient",
+          "by": "Daniel Bashir",
+          "url": "https://api.substack.com/feed/podcast/265424/s/1354.rss"
+        },
+        {
+          "id": "eye-on-ai",
+          "name": "Eye On A.I.",
+          "by": "Craig S. Smith",
+          "url": "https://rss.libsyn.com/shows/123267/destinations/727317.xml"
+        },
+        {
+          "id": "hard-fork",
+          "name": "Hard Fork",
+          "by": "The New York Times",
+          "url": "https://feeds.simplecast.com/6HKOhNgS"
+        },
+        {
+          "id": "lex",
+          "name": "Lex Fridman Podcast",
+          "by": "Lex Fridman",
+          "url": "https://lexfridman.com/feed/podcast/"
+        },
+        {
+          "id": "talking-machines",
+          "name": "Talking Machines",
+          "by": "Tote Bag Productions",
+          "url": "https://feeds.acast.com/public/shows/6310c29b8aeabb0014b25f40"
+        }
+      ]
+    },
+    {
+      "id": "pharma",
+      "title": "Pharma, biotech and medicine",
+      "hint": "Drug development, clinical evidence, pharmacometrics.",
+      "feeds": [
+        {
+          "id": "pharmacometrics",
+          "name": "The Pharmacometrics Podcast",
+          "by": "Ahmed Elmokadem",
+          "url": "https://anchor.fm/s/119a5ac20/podcast/rss"
+        },
+        {
+          "id": "readout-loud",
+          "name": "The Readout Loud",
+          "by": "STAT",
+          "url": "https://feeds.megaphone.fm/thereadoutloud"
+        },
+        {
+          "id": "long-run",
+          "name": "The Long Run",
+          "by": "Luke Timmerman",
+          "url": "https://feeds.soundcloud.com/users/soundcloud:users:317770704/sounds.rss"
+        },
+        {
+          "id": "biotech-hangout",
+          "name": "Biotech Hangout",
+          "by": "Daphne Zohar and guests",
+          "url": "https://anchor.fm/s/55bdff38/podcast/rss"
+        },
+        {
+          "id": "ddw",
+          "name": "The Drug Discovery World Podcast",
+          "by": "Drug Discovery World",
+          "url": "https://rss.libsyn.com/shows/110069/destinations/603532.xml"
+        },
+        {
+          "id": "dd-ai",
+          "name": "Drug Discovery AI Talk",
+          "by": "Dr. Jake Chen",
+          "url": "https://anchor.fm/s/103fb6090/podcast/rss"
+        },
+        {
+          "id": "nejm",
+          "name": "NEJM This Week",
+          "by": "NEJM Group",
+          "url": "http://feeds.feedburner.com/nejm-this-week-audio-summaries"
+        },
+        {
+          "id": "jama",
+          "name": "JAMA Clinical Reviews",
+          "by": "JAMA Network",
+          "url": "https://rss.libsyn.com/shows/67329/destinations/274040.xml"
+        },
+        {
+          "id": "lancet",
+          "name": "The Lancet Voice",
+          "by": "The Lancet Group",
+          "url": "https://feed.podbean.com/lancetvoice/feed.xml"
+        },
+        {
+          "id": "bmj",
+          "name": "Talk Evidence",
+          "by": "The BMJ",
+          "url": "https://feed.podbean.com/talkevidence/feed.xml"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Finance and markets",
+      "hint": "Markets, banks, investing, the language of Wall Street.",
+      "feeds": [
+        {
+          "id": "odd-lots",
+          "name": "Odd Lots",
+          "by": "Bloomberg",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss"
+        },
+        {
+          "id": "money-stuff",
+          "name": "Money Stuff: The Podcast",
+          "by": "Bloomberg",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/ee4336cb-155f-4488-90e0-b1400134e40e/77e6a3a7-290d-4a82-8164-b14001353ef2/podcast.rss"
+        },
+        {
+          "id": "masters-business",
+          "name": "Masters in Business",
+          "by": "Bloomberg",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4e4cd910-40a1-4619-a5f3-ae2b0012ffff/5873a3cb-298f-40bc-b71f-ae2b0013000d/podcast.rss"
+        },
+        {
+          "id": "ft-briefing",
+          "name": "FT News Briefing",
+          "by": "Financial Times",
+          "url": "https://feeds.acast.com/public/shows/73fe3ede-5c5c-4850-96a8-30db8dbae8bf"
+        },
+        {
+          "id": "wsj-whats-news",
+          "name": "WSJ What's News",
+          "by": "The Wall Street Journal",
+          "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journal%20whats%20news/feed"
+        },
+        {
+          "id": "animal-spirits",
+          "name": "Animal Spirits",
+          "by": "The Compound",
+          "url": "https://feeds.megaphone.fm/TCP6464651487"
+        },
+        {
+          "id": "marketplace",
+          "name": "Marketplace",
+          "by": "Marketplace (APM)",
+          "url": "https://feeds.publicradio.org/public_feeds/marketplace"
+        }
+      ]
+    },
+    {
+      "id": "econ",
+      "title": "Economics",
+      "hint": "How economies work, explained by economists and journalists.",
+      "feeds": [
+        {
+          "id": "npr-indicator",
+          "name": "The Indicator",
+          "by": "NPR Planet Money",
+          "url": "https://feeds.npr.org/510325/podcast.xml"
+        },
+        {
+          "id": "npr-planetmoney",
+          "name": "Planet Money",
+          "by": "NPR",
+          "url": "https://feeds.npr.org/510289/podcast.xml"
+        },
+        {
+          "id": "freakonomics",
+          "name": "Freakonomics Radio",
+          "by": "Freakonomics",
+          "url": "https://feeds.simplecast.com/Y8lFbOT4"
+        },
+        {
+          "id": "econtalk",
+          "name": "EconTalk",
+          "by": "Russ Roberts",
+          "url": "https://feeds.simplecast.com/wgl4xEgL"
+        },
+        {
+          "id": "money-talks",
+          "name": "Money Talks",
+          "by": "The Economist",
+          "url": "https://access.acast.com/rss/39fc4a99-8861-437d-81e2-684d13e48f92"
+        },
+        {
+          "id": "macro-musings",
+          "name": "Macro Musings",
+          "by": "David Beckworth, Mercatus Center",
+          "url": "https://rss.libsyn.com/shows/138806/destinations/865793.xml"
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Business and technology",
+      "hint": "Company stories, founders, the tech industry.",
+      "feeds": [
+        {
+          "id": "acquired",
+          "name": "Acquired",
+          "by": "Ben Gilbert and David Rosenthal",
+          "url": "https://feeds.transistor.fm/acquired"
+        },
+        {
+          "id": "how-i-built",
+          "name": "How I Built This",
+          "by": "Guy Raz",
+          "url": "https://feeds.megaphone.fm/VMP2035168248"
+        },
+        {
+          "id": "decoder",
+          "name": "Decoder",
+          "by": "Nilay Patel, The Verge",
+          "url": "https://feeds.megaphone.fm/recodedecode"
+        },
+        {
+          "id": "a16z",
+          "name": "The a16z Show",
+          "by": "Andreessen Horowitz",
+          "url": "https://feeds.simplecast.com/JGE3yC0V"
+        },
+        {
+          "id": "big-tech",
+          "name": "Big Technology Podcast",
+          "by": "Alex Kantrowitz",
+          "url": "https://feeds.megaphone.fm/LI3617121267"
+        }
       ]
     },
     {
       "id": "science",
       "title": "Science and ideas",
-      "hint": "Storytelling and explanations, good for listening to arguments.",
+      "hint": "Research news and storytelling.",
       "feeds": [
-        {"id": "ted", "name": "TED Talks Daily", "by": "TED", "url": "https://feeds.feedburner.com/TEDTalks_audio"},
-        {"id": "radiolab", "name": "Radiolab", "by": "WNYC Studios", "url": "https://feeds.simplecast.com/EmVW7VGp"},
-        {"id": "startalk", "name": "StarTalk", "by": "Neil deGrasse Tyson", "url": "https://feeds.simplecast.com/4T39_jAj"}
+        {
+          "id": "nature",
+          "name": "Nature Podcast",
+          "by": "Springer Nature",
+          "url": "https://feeds.acast.com/public/shows/0185cea5-9e3b-4b82-a887-26f91f92765f"
+        },
+        {
+          "id": "science-mag",
+          "name": "Science Magazine Podcast",
+          "by": "Science / AAAS",
+          "url": "https://feeds.megaphone.fm/AAAS8717073854"
+        },
+        {
+          "id": "short-wave",
+          "name": "Short Wave",
+          "by": "NPR",
+          "url": "https://feeds.npr.org/510351/podcast.xml"
+        },
+        {
+          "id": "ted",
+          "name": "TED Talks Daily",
+          "by": "TED",
+          "url": "https://feeds.feedburner.com/TEDTalks_audio"
+        },
+        {
+          "id": "radiolab",
+          "name": "Radiolab",
+          "by": "WNYC Studios",
+          "url": "https://feeds.simplecast.com/EmVW7VGp"
+        },
+        {
+          "id": "startalk",
+          "name": "StarTalk",
+          "by": "Neil deGrasse Tyson",
+          "url": "https://feeds.simplecast.com/4T39_jAj"
+        }
       ]
     },
     {
-      "id": "data",
-      "title": "Data, statistics and AI",
-      "hint": "The English of your field: interviews, papers, methods.",
+      "id": "mind",
+      "title": "Psychology and health",
+      "hint": "The brain, behaviour and health, with evidence.",
       "feeds": [
-        {"id": "dataskeptic", "name": "Data Skeptic", "by": "Kyle Polich", "url": "https://dataskeptic.libsyn.com/rss"},
-        {"id": "practicalai", "name": "Practical AI", "by": "Changelog", "url": "https://changelog.com/practicalai/feed"},
-        {"id": "twiml", "name": "The TWIML AI Podcast", "by": "Sam Charrington", "url": "https://feeds.megaphone.fm/MLN2155636147"}
+        {
+          "id": "hidden-brain",
+          "name": "Hidden Brain",
+          "by": "Shankar Vedantam",
+          "url": "https://feeds.simplecast.com/kwWc0lhf"
+        },
+        {
+          "id": "science-vs",
+          "name": "Science Vs",
+          "by": "Spotify Studios",
+          "url": "https://feeds.megaphone.fm/sciencevs"
+        },
+        {
+          "id": "huberman",
+          "name": "Huberman Lab",
+          "by": "Andrew Huberman",
+          "url": "https://feeds.megaphone.fm/hubermanlab"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "History, culture and philosophy",
+      "hint": "Long-form storytelling, rich vocabulary.",
+      "feeds": [
+        {
+          "id": "rest-history",
+          "name": "The Rest Is History",
+          "by": "Goalhanger",
+          "url": "https://feeds.megaphone.fm/GLT4787413333"
+        },
+        {
+          "id": "revisionist",
+          "name": "Revisionist History",
+          "by": "Malcolm Gladwell",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/0e563f45-9d14-4ce8-8ef0-ae32006cd7e7/0d4cc74d-fff7-4b89-8818-ae32006cd7f0/podcast.rss"
+        },
+        {
+          "id": "99pi",
+          "name": "99% Invisible",
+          "by": "Roman Mars",
+          "url": "https://feeds.simplecast.com/BqbsxVfO"
+        },
+        {
+          "id": "sysk",
+          "name": "Stuff You Should Know",
+          "by": "iHeartPodcasts",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/a91018a4-ea4f-4130-bf55-ae270180c327/44710ecc-10bb-48d1-93c7-ae270180c33e/podcast.rss"
+        },
+        {
+          "id": "philosophize",
+          "name": "Philosophize This!",
+          "by": "Stephen West",
+          "url": "https://feeds.megaphone.fm/QCD6036500916"
+        }
+      ]
+    },
+    {
+      "id": "news",
+      "title": "News, politics and the world",
+      "hint": "Native speed, real interviews. Use 0.9x and the loop.",
+      "feeds": [
+        {
+          "id": "bbc-global",
+          "name": "Global News Podcast",
+          "by": "BBC World Service",
+          "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss"
+        },
+        {
+          "id": "npr-upfirst",
+          "name": "Up First",
+          "by": "NPR",
+          "url": "https://feeds.npr.org/510318/podcast.xml"
+        },
+        {
+          "id": "freshair",
+          "name": "Fresh Air",
+          "by": "NPR",
+          "url": "https://feeds.npr.org/381444908/podcast.xml"
+        },
+        {
+          "id": "the-daily",
+          "name": "The Daily",
+          "by": "The New York Times",
+          "url": "https://feeds.simplecast.com/Sl5CSM3S"
+        },
+        {
+          "id": "today-explained",
+          "name": "Today, Explained",
+          "by": "Vox",
+          "url": "https://feeds.megaphone.fm/VMP5705694065"
+        },
+        {
+          "id": "rest-politics",
+          "name": "The Rest Is Politics",
+          "by": "Goalhanger",
+          "url": "https://feeds.megaphone.fm/GLT9190936013"
+        },
+        {
+          "id": "ezra-klein",
+          "name": "The Ezra Klein Show",
+          "by": "New York Times Opinion",
+          "url": "https://feeds.simplecast.com/kEKXbjuJ"
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "title": "Sport",
+      "hint": "Basketball and sport talk: fast, informal, idioms.",
+      "feeds": [
+        {
+          "id": "lowe-post",
+          "name": "The Lowe Post",
+          "by": "Zach Lowe",
+          "url": "https://feeds.megaphone.fm/ESP3625084333"
+        },
+        {
+          "id": "bill-simmons",
+          "name": "The Bill Simmons Podcast",
+          "by": "The Ringer",
+          "url": "https://feeds.megaphone.fm/the-bill-simmons-podcast"
+        }
       ]
     }
   ]

@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import threading
 import time
 import urllib.request
 from email.utils import parsedate_to_datetime
@@ -141,6 +142,42 @@ def get_feed(feed_id: str, force: bool = False) -> dict:
         raise
 
 
+def overview() -> dict:
+    """Résumé de chaque podcast (pochette, dernier épisode) à partir du cache, sans requête réseau."""
+    groups = []
+    for g in FEEDS["groups"]:
+        feeds = []
+        for f in g["feeds"]:
+            item = {k: f[k] for k in ("id", "name", "by")}
+            cache = CACHE / f"{f['id']}.json"
+            if cache.exists():
+                try:
+                    data = json.loads(cache.read_text(encoding="utf-8"))
+                    dates = [e["date"] for e in data["episodes"] if e.get("date")]
+                    item.update(image=data.get("image", ""), latest=max(dates) if dates else None, count=len(data["episodes"]))
+                except (ValueError, KeyError):
+                    pass
+            feeds.append(item)
+        groups.append({"id": g["id"], "title": g["title"], "hint": g["hint"], "feeds": feeds})
+    return {"groups": groups, "warming": WARMING.is_set()}
+
+
+WARMING = threading.Event()
+
+
+def warm_all() -> None:
+    """Charge en arrière-plan les flux absents du cache ou trop anciens."""
+    WARMING.set()
+    try:
+        for feed_id in BY_ID:
+            try:
+                get_feed(feed_id)
+            except Exception:
+                pass
+    finally:
+        WARMING.clear()
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(WEB), **kw)
@@ -160,10 +197,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         url = urlparse(self.path)
-        if url.path == "/api/feeds":
-            return self._json(200, {"groups": [
-                {**g, "feeds": [{k: f[k] for k in ("id", "name", "by")} for f in g["feeds"]]} for g in FEEDS["groups"]
-            ]})
+        if url.path in ("/api/feeds", "/api/overview"):
+            return self._json(200, overview())
         if url.path == "/api/feed":
             q = parse_qs(url.query)
             feed_id = (q.get("id") or [""])[0]
@@ -177,6 +212,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    threading.Thread(target=warm_all, daemon=True).start()
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Listening Room : http://127.0.0.1:{PORT}")
     try:
