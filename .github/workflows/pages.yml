@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "15 5 * * *"   # every day at 05:15 UTC: fresh episode lists
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Discover podcasts"]
+    types: [completed]
 
 permissions:
   contents: read

@@ -254,3 +254,4 @@ body.has-tr { padding-bottom: calc(96px + min(54vh, 520px)); }
 @media (max-width: 760px) { .tr-panel { height: 48vh; } .tr-tools .btn { padding: 5px 10px; } #tr-follow { display: none; } }
 .visitors { font-size: 13px; color: var(--muted); }
 .visitors b { color: var(--ink); font-size: 15px; font-weight: 600; margin-right: 4px; }
+.more { justify-self: start; }

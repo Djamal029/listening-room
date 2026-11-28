@@ -1,0 +1,50 @@
+name: Discover podcasts
+
+# Once a month, finds new free English podcasts for every theme (discovery.json),
+# removes automatically added podcasts that went silent or broke, and commits feeds.json.
+# The "Build and publish" workflow then runs and puts the new podcasts online.
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # 1st of every month, 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      theme:
+        description: "Only this theme id (empty = all themes)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install defusedxml==0.7.1
+      - name: Search and update feeds.json
+        run: |
+          if [ -n "${{ github.event.inputs.theme }}" ]; then
+            python discover.py --apply --theme "${{ github.event.inputs.theme }}"
+          else
+            python discover.py --apply --prune
+          fi
+      - name: Commit the changes
+        run: |
+          if git diff --quiet -- feeds.json; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feeds.json discovery-report.md
+          git commit -m "Monthly podcast discovery"
+          git push

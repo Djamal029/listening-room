@@ -11,6 +11,7 @@ import html
 import json
 import re
 import sys
+import threading
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -128,6 +129,9 @@ def parse(xml_bytes: bytes, meta: dict) -> dict:
 TR_OUT = OUT / "tr"
 TR_PER_FEED = MAX_EPISODES  # every recent episode that has a time-coded transcript
 TR_MAX_BYTES = 3_000_000
+TR_BUDGET_BYTES = 700_000_000  # all transcripts together: keeps the site under GitHub Pages' 1 GB limit
+_tr_lock = threading.Lock()
+_tr_used = [0]
 _TS = re.compile(r"(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})")
 
 
@@ -206,6 +210,8 @@ def fetch_transcript(feed_id: str, key: str, timed: dict) -> str | None:
     rel = f"tr/{feed_id}/{key}.json"
     path = OUT / rel
     if path.exists():
+        with _tr_lock:
+            _tr_used[0] += path.stat().st_size
         return rel
     for kind in ("json", "vtt", "srt"):
         url = timed.get(kind)
@@ -217,8 +223,13 @@ def fetch_transcript(feed_id: str, key: str, timed: dict) -> str | None:
                 raw = resp.read(TR_MAX_BYTES).decode("utf-8", "replace")
             lines = _lines_from_json(raw) if kind == "json" else _lines_from_cues(_cues_text(raw))
             if len(lines) >= 5:
+                blob = json.dumps({"lines": lines}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+                with _tr_lock:
+                    if _tr_used[0] + len(blob) > TR_BUDGET_BYTES:
+                        return None
+                    _tr_used[0] += len(blob)
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps({"lines": lines}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+                path.write_bytes(blob)
                 return rel
         except Exception:
             continue

@@ -1,42 +1,66 @@
 # Listening Room
 
-Free podcasts in English, sorted by theme, with a player built for listening practice: speed control, 5-second jumps, an A-B loop to repeat a sentence, live word-by-word transcripts, and a daily minutes counter.
+Free podcasts in English, grouped by subject, with a player built for listening practice: speed control, 5-second jumps, an A-B loop, a "repeat sentence" key and live word-by-word transcripts.
 
-About 160 podcasts in 16 themes: learner English, statistics and causal inference, data science and programming, machine learning and AI, pharma and medicine, finance, economics, business, consulting and strategy, communication and public speaking, work and careers, science, psychology and health, history and culture, news, and sport.
+Site: https://djamal029.github.io/listening-room/
 
 ## How it works
 
-- `feeds.json` lists the podcasts (public RSS feeds only).
-- `build.py` reads every feed and writes `site/data/overview.json` and one `site/data/feeds/<id>.json` per podcast.
-- `site/` is a static site (HTML, CSS, JavaScript, no framework). Audio is streamed from each publisher.
-- Personal progress (positions, minutes) is stored in the browser that uses the site.
+| File | Role |
+|---|---|
+| `feeds.json` | The podcasts, grouped by theme (public RSS feeds only). |
+| `discovery.json` | Settings of the automatic search: themes, keywords, quality filters, caps, blocklist. |
+| `discover.py` | Finds new podcasts and adds them to `feeds.json`. |
+| `build.py` | Reads every feed, downloads time-coded transcripts and writes `site/data/`. |
+| `site/` | The static website (HTML, CSS, JavaScript, no framework). |
+| `serve.py` | Local preview on http://127.0.0.1:8030. |
 
-## Publish on GitHub Pages
+Audio is streamed from each publisher. Personal progress (listening positions) stays in each visitor's browser.
 
-1. Create an empty repository on GitHub and push this folder to its `main` branch.
-2. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
-3. The workflow `.github/workflows/pages.yml` builds and publishes the site on every push and every day at 05:15 UTC, so the episode lists stay fresh. You can also run it by hand from the **Actions** tab.
+## What runs by itself
 
-The site is then available at `https://<your-user>.github.io/<repository>/`.
+| Workflow | When | What it does |
+|---|---|---|
+| **Build and publish** (`pages.yml`) | every day at 05:15 UTC, on every push, after each discovery | refreshes episode lists and transcripts, publishes the site |
+| **Discover podcasts** (`discover.yml`) | the 1st of every month, 06:00 UTC | adds new podcasts to every theme, removes auto-added podcasts that broke or went silent for two years, commits `feeds.json` and `discovery-report.md` |
 
-## Run it on your computer
+Nothing else is needed. To run a step now: GitHub > **Actions** > choose the workflow > **Run workflow** (Discover podcasts also accepts a single theme id).
 
-```
+## Find more podcasts yourself
+
+```bash
 pip install defusedxml
-python serve.py
+python discover.py                      # dry run: see discovery-report.md, nothing changes
+python discover.py --apply              # add the best new podcasts to feeds.json
+python discover.py --apply --theme stats
+python discover.py --apply --prune      # also remove broken or silent auto-added podcasts
+python build.py                         # rebuild the data, then: python serve.py
 ```
 
-Then open http://127.0.0.1:8030 (on Windows, double-click `Ouvrir Listening Room.bat`).
+A podcast is accepted only if it is in English, has an episode from the last 12 months, at least 15 episodes, cover art and playable audio, and is not marked explicit. The directory used is fyyd (free, no API key).
 
-## Add a podcast
+### Common changes in `discovery.json`
 
-Add an entry to the right group in `feeds.json`:
+- **More podcasts per theme**: raise `per_theme_max` (and `add_per_theme_per_run`).
+- **A new theme**: add an entry under `themes` with a `title`, a `hint`, some `terms` (search keywords), optional `fyyd_categories` (ids from https://api.fyyd.de/0.2/categories) and an optional `must_match` regular expression that the title or description must contain. The next run creates the theme on the site.
+- **Remove a podcast for good**: delete it from `feeds.json` and add its feed address to `blocklist.urls`.
+- **Exclude a kind of podcast**: add a pattern to `blocklist.title_patterns` (checked on titles and descriptions).
+
+Podcasts added by hand in `feeds.json` are never removed automatically; only entries marked `"auto": true` can be pruned.
+
+## Add a single podcast by hand
+
+Add an entry to the right group in `feeds.json`, then push (or run `python build.py` locally):
 
 ```json
 {"id": "short-unique-id", "name": "Podcast name", "by": "Host or publisher", "url": "https://example.com/feed.rss"}
 ```
 
-Then run `python build.py`. Feeds that fail are listed at the end of the build and simply hidden from the site.
+## Limits
+
+- The site is static: GitHub Pages serves at most 1 GB, so transcripts are capped at about 700 MB in total (`TR_BUDGET_BYTES` in `build.py`).
+- Transcripts come from the publishers and may contain errors; where only sentence timings exist, word timings are estimated.
+- The visitor counter (abacus.jasoncameron.dev) counts each browser once; it cannot identify devices.
 
 ## Licence
 

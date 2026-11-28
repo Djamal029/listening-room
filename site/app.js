@@ -117,7 +117,7 @@
         </div>
         <div class="figures">
           <div class="figure"><b>${live.length}</b><span>podcasts</span></div>
-          <div class="figure"><b>${ov.groups.length}</b><span>themes</span></div>
+          <div class="figure"><b>${ov.groups.filter((g) => g.feeds.some((f) => f.ok)).length}</b><span>themes</span></div>
           <div class="figure"><b>${all.reduce((s, f) => s + (f.tr || 0), 0)}</b><span>live transcripts</span></div>
           <div class="figure"><b>${fresh}</b><span>new this week</span></div>
         </div>
@@ -134,7 +134,7 @@
         <div class="pill-row" role="group" aria-label="Themes">
           <button class="pill" type="button" data-theme="all" aria-pressed="${theme === "all"}">All<span class="num">${live.length}</span></button>
           <button class="pill" type="button" data-theme="tr" aria-pressed="${theme === "tr"}">With live transcript<span class="num">${live.filter((f) => f.tr).length}</span></button>
-          ${ov.groups.map((g) => `<button class="pill" type="button" data-theme="${g.id}" aria-pressed="${theme === g.id}">${esc(g.title)}<span class="num">${g.feeds.filter((f) => f.ok).length}</span></button>`).join("")}
+          ${ov.groups.filter((g) => g.feeds.some((f) => f.ok)).map((g) => `<button class="pill" type="button" data-theme="${g.id}" aria-pressed="${theme === g.id}">${esc(g.title)}<span class="num">${g.feeds.filter((f) => f.ok).length}</span></button>`).join("")}
         </div>
       </section>
       <div id="shelves"></div>`;
@@ -147,6 +147,11 @@
     }));
     renderShelves();
   }
+
+  // Long themes show their first podcasts only, until "Show all" is pressed (or a theme or a search is chosen)
+  const SHELF = 12;
+  const expanded = new Set();
+  const collapse = (g, feeds) => theme === "all" && !query.trim() && !expanded.has(g.id) && feeds.length > SHELF + 2;
 
   function renderShelves() {
     const q = query.trim().toLowerCase();
@@ -161,16 +166,18 @@
               <div><h2>${esc(g.title)}</h2><p>${esc(g.hint)}</p></div>
               <span class="num">${feeds.length} podcast${feeds.length > 1 ? "s" : ""}</span>
             </div>
-            <div class="grid">${feeds.map((f) => `
+            <div class="grid">${(collapse(g, feeds) ? feeds.slice(0, SHELF) : feeds).map((f) => `
               <a class="show" href="#/p/${encodeURIComponent(f.id)}">
                 ${img(f.image, f.name + " cover")}
                 <span class="show-name">${esc(f.name)}</span>
                 <span class="show-by">${esc(f.by)}</span>
                 <span class="show-tags">${status(f.latest)}${f.tr ? `<span class="tag tr">transcripts</span>` : ""}</span>
               </a>`).join("")}</div>
+            ${collapse(g, feeds) ? `<button class="btn more" type="button" data-more="${g.id}">Show all ${feeds.length} podcasts</button>` : ""}
           </section>`;
       }).join("");
     $("#shelves").innerHTML = html || `<div class="empty">No podcast matches “${esc(query)}”.</div>`;
+    $$("[data-more]", $("#shelves")).forEach((btn) => btn.addEventListener("click", () => { expanded.add(btn.dataset.more); renderShelves(); }));
     $("#shelves").style.display = "grid";
     $("#shelves").style.gap = "44px";
   }

@@ -1,0 +1,563 @@
+{
+  "_help": "Settings of discover.py. Themes are filled in this order; a podcast goes to the first theme that finds it. fyyd category ids: https://api.fyyd.de/0.2/categories",
+  "filters": {
+    "languages": [
+      "en"
+    ],
+    "max_days_since_last_episode": 365,
+    "min_episodes": 15,
+    "allow_explicit": false,
+    "require_cover": true
+  },
+  "per_theme_max": 30,
+  "add_per_theme_per_run": 30,
+  "prune_after_days_silent": 730,
+  "blocklist": {
+    "urls": [
+      "https://feeds.simplecast.com/57DaIIkS",
+      "https://blockchaingermany.podcaster.de/blockchaingermany.rss",
+      "https://feed.sleepwithmepodcast.com/",
+      "https://trmethodist.podomatic.com/rss2.xml"
+    ],
+    "title_patterns": [
+      "(?i)\\b(bible|sermon|church|gospel|prayer|devotional|quran|torah|rabbi|jesus|christ|christian|ministry|faith|scripture|spiritual|spirituality|worship|methodist|baptist|catholic|lutheran|parish)\\b",
+      "(?i)\\b(asmr|sleep sounds|white noise|meditation music|bedtime stories?|sleep with me)\\b",
+      "(?i)\\b(sex|onlyfans|nsfw)\\b",
+      "(?i)\\b(betting|picks|gambling|casino|crypto signals)\\b",
+      "(?i)\\b(rerun|best of the best of)\\b",
+      "(?i)\\b(radio ?show|power mix|mixtape|dj set|dj mix|playlist|weekly mix|tunes from|house music|electronic music|rock podcast|music profiles)\\b"
+    ]
+  },
+  "themes": {
+    "learner": {
+      "title": "Learner English",
+      "hint": "Clear voices, slower pace, vocabulary explained. Start here.",
+      "fyyd_categories": [
+        122
+      ],
+      "terms": [
+        "learn english",
+        "english learning podcast",
+        "english listening practice",
+        "esl podcast",
+        "business english",
+        "english vocabulary",
+        "english conversation"
+      ],
+      "must_match": "(?i)english"
+    },
+    "stats": {
+      "title": "Statistics and causal inference",
+      "hint": "Bayesian methods, causal inference, epidemiology, numbers in the news.",
+      "fyyd_categories": [
+        176
+      ],
+      "terms": [
+        "statistics",
+        "biostatistics",
+        "bayesian",
+        "causal inference",
+        "epidemiology",
+        "data visualization",
+        "quantitative methods"
+      ]
+    },
+    "code": {
+      "title": "Data science and programming",
+      "hint": "Python, R, software engineering and the daily work of data people.",
+      "fyyd_categories": [],
+      "terms": [
+        "data science",
+        "python programming",
+        "software engineering",
+        "data engineering",
+        "web development",
+        "R programming",
+        "developer podcast"
+      ]
+    },
+    "ml": {
+      "title": "Machine learning and AI",
+      "hint": "Research interviews, applied ML, the AI industry.",
+      "fyyd_categories": [],
+      "terms": [
+        "machine learning",
+        "artificial intelligence",
+        "deep learning",
+        "large language models",
+        "AI research",
+        "generative AI"
+      ]
+    },
+    "tech": {
+      "title": "Technology and cybersecurity",
+      "hint": "Tech news, gadgets, security, the internet.",
+      "fyyd_categories": [
+        203,
+        162
+      ],
+      "terms": [
+        "cybersecurity",
+        "information security",
+        "technology news",
+        "tech podcast"
+      ]
+    },
+    "pharma": {
+      "title": "Pharma, biotech and medicine",
+      "hint": "Drug development, clinical evidence, medicine and public health.",
+      "fyyd_categories": [
+        133
+      ],
+      "terms": [
+        "pharma",
+        "biotech",
+        "drug development",
+        "clinical trials",
+        "pharmacology",
+        "public health",
+        "medical podcast"
+      ]
+    },
+    "finance": {
+      "title": "Finance and markets",
+      "hint": "Markets, banks, investing, the language of Wall Street.",
+      "fyyd_categories": [
+        111,
+        156
+      ],
+      "terms": [
+        "investing",
+        "stock market",
+        "finance podcast",
+        "personal finance",
+        "fintech"
+      ]
+    },
+    "econ": {
+      "title": "Economics",
+      "hint": "How economies work, explained by economists and journalists.",
+      "fyyd_categories": [],
+      "terms": [
+        "economics",
+        "economy",
+        "macroeconomics",
+        "economic policy"
+      ]
+    },
+    "business": {
+      "title": "Business and technology",
+      "hint": "Company stories, management, the business of tech.",
+      "fyyd_categories": [
+        108,
+        112
+      ],
+      "terms": [
+        "business strategy",
+        "management",
+        "business podcast"
+      ]
+    },
+    "startups": {
+      "title": "Entrepreneurship and startups",
+      "hint": "Founders, product, venture capital.",
+      "fyyd_categories": [
+        110
+      ],
+      "terms": [
+        "startup",
+        "entrepreneurship",
+        "founders",
+        "venture capital",
+        "product management"
+      ]
+    },
+    "marketing": {
+      "title": "Marketing and sales",
+      "hint": "Brands, growth, persuasion, selling.",
+      "fyyd_categories": [
+        113
+      ],
+      "terms": [
+        "marketing",
+        "digital marketing",
+        "sales podcast",
+        "branding"
+      ]
+    },
+    "consulting": {
+      "title": "Consulting and strategy",
+      "hint": "How consultants and executives frame problems and make decisions.",
+      "fyyd_categories": [],
+      "terms": [
+        "consulting",
+        "strategy consulting",
+        "management consulting",
+        "leadership strategy"
+      ]
+    },
+    "comm": {
+      "title": "Communication and public speaking",
+      "hint": "Presenting, persuading, storytelling: English for meetings and talks.",
+      "fyyd_categories": [],
+      "terms": [
+        "public speaking",
+        "communication skills",
+        "storytelling",
+        "presentation skills",
+        "negotiation"
+      ]
+    },
+    "work": {
+      "title": "Work, careers and leadership",
+      "hint": "Meetings, management, careers: useful professional vocabulary.",
+      "fyyd_categories": [
+        109
+      ],
+      "terms": [
+        "career advice",
+        "leadership",
+        "job interview",
+        "productivity",
+        "future of work"
+      ]
+    },
+    "science": {
+      "title": "Science and ideas",
+      "hint": "Research news, physics, biology, space.",
+      "fyyd_categories": [
+        171,
+        172,
+        179,
+        175,
+        173
+      ],
+      "terms": [
+        "science podcast",
+        "astronomy",
+        "physics",
+        "biology",
+        "neuroscience"
+      ]
+    },
+    "biology": {
+      "title": "Molecular biology and genetics",
+      "hint": "Cells, genes, proteins and the tools of modern biology.",
+      "fyyd_categories": [
+        175
+      ],
+      "terms": [
+        "molecular biology",
+        "genetics",
+        "genomics",
+        "biochemistry",
+        "cell biology",
+        "crispr",
+        "microbiology",
+        "bioinformatics"
+      ],
+      "must_match": "(?i)molecul|gene|genom|bio|cell|protein|dna|rna|microb|crispr"
+    },
+    "insects": {
+      "title": "Insects and entomology",
+      "hint": "Bees, ants, butterflies and the scientists who study them.",
+      "fyyd_categories": [],
+      "terms": [
+        "entomology",
+        "insects",
+        "bees",
+        "ants",
+        "butterflies",
+        "bugs podcast",
+        "insect",
+        "entomologist",
+        "beekeeping",
+        "pollinators",
+        "invertebrates",
+        "bug"
+      ],
+      "must_match": "(?i)entomolog|insect|\\bbees?\\b|\\bants?\\b|butterfl|beetle|\\bbugs?\\b|pollinat",
+      "filters": {
+        "min_episodes": 5,
+        "max_days_since_last_episode": 730
+      },
+      "strict": true
+    },
+    "research": {
+      "title": "Research, engineering and innovation",
+      "hint": "How research is done: labs, R&D, engineering, PhD life.",
+      "fyyd_categories": [],
+      "terms": [
+        "research podcast",
+        "engineering podcast",
+        "innovation",
+        "r&d",
+        "academic research",
+        "phd life",
+        "scientific research"
+      ],
+      "must_match": "(?i)research|engineer|innovat|\\br&d\\b|phd|academi|lab"
+    },
+    "environment": {
+      "title": "Climate, nature and environment",
+      "hint": "Climate science, energy, ecology, the natural world.",
+      "fyyd_categories": [
+        174,
+        178,
+        177
+      ],
+      "terms": [
+        "climate change",
+        "environment",
+        "sustainability",
+        "energy transition",
+        "ecology"
+      ]
+    },
+    "mind": {
+      "title": "Psychology and health",
+      "hint": "The brain, behaviour, fitness and nutrition, with evidence.",
+      "fyyd_categories": [
+        134,
+        132,
+        135,
+        180
+      ],
+      "terms": [
+        "psychology",
+        "mental health",
+        "behavioral science",
+        "nutrition science",
+        "fitness"
+      ]
+    },
+    "history": {
+      "title": "History, culture and philosophy",
+      "hint": "Long-form storytelling, rich vocabulary.",
+      "fyyd_categories": [
+        129,
+        184
+      ],
+      "terms": [
+        "history podcast",
+        "philosophy",
+        "ancient history",
+        "world history"
+      ]
+    },
+    "africa": {
+      "title": "Africa: history and today",
+      "hint": "African history, politics, economies and cultures.",
+      "fyyd_categories": [],
+      "terms": [
+        "africa",
+        "african history",
+        "africa podcast",
+        "pan-african",
+        "african politics",
+        "african business"
+      ],
+      "must_match": "(?i)afric",
+      "strict": true
+    },
+    "colonial": {
+      "title": "Colonisation, empires and Indigenous peoples",
+      "hint": "Empires, colonisation and decolonisation, Indigenous histories and voices.",
+      "fyyd_categories": [],
+      "terms": [
+        "colonialism",
+        "colonization",
+        "decolonization",
+        "empire history",
+        "indigenous",
+        "first nations",
+        "native american",
+        "slavery history"
+      ],
+      "must_match": "(?i)coloni|empire|imperial|indigenous|first nations|native|aborigin|slavery|decoloni",
+      "strict": true
+    },
+    "france": {
+      "title": "France, in English",
+      "hint": "French history, politics and culture, explained in English.",
+      "fyyd_categories": [],
+      "terms": [
+        "france",
+        "french history",
+        "paris",
+        "french politics",
+        "french culture"
+      ],
+      "must_match": "(?i)\\bfrance\\b|\\bfrench\\b|\\bparis\\b",
+      "strict": true
+    },
+    "usa": {
+      "title": "United States",
+      "hint": "American history, politics and society.",
+      "fyyd_categories": [],
+      "terms": [
+        "american history",
+        "us politics",
+        "america",
+        "united states history",
+        "american society"
+      ],
+      "must_match": "(?i:americ|united states)|\\bU\\.S\\.|\\bUSA?\\b",
+      "strict": true
+    },
+    "canada": {
+      "title": "Canada",
+      "hint": "Canadian history, politics and society.",
+      "fyyd_categories": [],
+      "terms": [
+        "canada",
+        "canadian history",
+        "canadian politics",
+        "cbc"
+      ],
+      "must_match": "(?i)canad|\\bcbc\\b",
+      "strict": true,
+      "match_author": true
+    },
+    "arts": {
+      "title": "Books, film and the arts",
+      "hint": "Reviews, interviews and criticism: expressive English.",
+      "fyyd_categories": [
+        102,
+        103,
+        107,
+        205,
+        207,
+        208,
+        209,
+        152,
+        153
+      ],
+      "terms": [
+        "books podcast",
+        "film podcast",
+        "design podcast",
+        "music history"
+      ]
+    },
+    "society": {
+      "title": "Society and stories",
+      "hint": "Documentaries and narrative journalism.",
+      "fyyd_categories": [
+        182,
+        181
+      ],
+      "terms": [
+        "documentary",
+        "storytelling",
+        "narrative journalism",
+        "culture"
+      ]
+    },
+    "travel": {
+      "title": "Travel and food",
+      "hint": "Places, cultures and cooking: everyday vocabulary.",
+      "fyyd_categories": [
+        185,
+        105
+      ],
+      "terms": [
+        "travel podcast",
+        "food podcast",
+        "cooking"
+      ]
+    },
+    "news": {
+      "title": "News and current affairs",
+      "hint": "Daily news and world affairs at native speed. Use 0.9x and the loop.",
+      "fyyd_categories": [
+        157,
+        155
+      ],
+      "terms": [
+        "daily news",
+        "world news",
+        "current affairs",
+        "news briefing",
+        "international news"
+      ]
+    },
+    "politics": {
+      "title": "Politics and government",
+      "hint": "Elections, institutions, public policy and debate.",
+      "fyyd_categories": [
+        160,
+        128
+      ],
+      "terms": [
+        "politics",
+        "public policy",
+        "elections",
+        "democracy",
+        "government",
+        "political analysis"
+      ]
+    },
+    "geography": {
+      "title": "Geography and geopolitics",
+      "hint": "Countries, borders, maps, resources and power.",
+      "fyyd_categories": [],
+      "terms": [
+        "geography",
+        "geopolitics",
+        "maps",
+        "world geography",
+        "borders",
+        "foreign policy"
+      ],
+      "must_match": "(?i)geograph|geopolit|foreign (policy|affairs)|\\bworld\\b|global",
+      "strict": true
+    },
+    "crime": {
+      "title": "True crime and investigations",
+      "hint": "Gripping stories: you will want to know what happens next.",
+      "fyyd_categories": [
+        204
+      ],
+      "terms": [
+        "true crime",
+        "investigative journalism"
+      ]
+    },
+    "comedy": {
+      "title": "Comedy and conversation",
+      "hint": "Humour, banter and idioms. Fast and informal.",
+      "fyyd_categories": [
+        116,
+        115
+      ],
+      "terms": [
+        "comedy podcast",
+        "conversation podcast"
+      ]
+    },
+    "sport": {
+      "title": "Sport",
+      "hint": "Football, basketball, tennis, Formula 1, cricket: fast, informal English full of idioms.",
+      "fyyd_categories": [
+        187,
+        189,
+        197,
+        199,
+        190,
+        196,
+        195,
+        161
+      ],
+      "terms": [
+        "football podcast",
+        "basketball podcast",
+        "nba",
+        "premier league",
+        "tennis",
+        "formula 1",
+        "running"
+      ]
+    }
+  }
+}
