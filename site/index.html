@@ -38,7 +38,18 @@
 
 <main id="main" tabindex="-1"></main>
 
-<footer class="foot"><div class="foot-in" id="foot">Audio is streamed directly from each publisher. All podcasts listed are free to the public.</div></footer>
+<footer class="foot"><div class="foot-in"><span id="foot">Audio is streamed directly from each publisher. All podcasts listed are free to the public.</span> <a href="https://github.com/Djamal029/listening-room/issues/new?title=Podcast%20suggestion&body=Name%3A%0AFeed%20or%20website%3A%0AWhy%20it%20is%20good%20for%20learning%20English%3A" target="_blank" rel="noopener">Suggest a podcast</a></div></footer>
+
+<section class="tr-panel" id="tr-panel" hidden aria-label="Transcript">
+  <div class="tr-head">
+    <span class="tr-title">Transcript <span class="tr-note">time-coded by the publisher, may contain errors</span></span>
+    <span class="tr-tools">
+      <button class="btn sm" type="button" id="tr-follow" aria-pressed="true">Follow</button>
+      <button class="btn sm" type="button" id="tr-close" aria-label="Close transcript">Close</button>
+    </span>
+  </div>
+  <div class="tr-body" id="tr-body"></div>
+</section>
 
 <div class="player" id="player" hidden>
   <div class="player-in">
@@ -72,6 +83,7 @@
         <button class="pbtn sm" id="loop-x" type="button" title="Clear loop (L)" disabled>×</button>
         <span class="loop-state num" id="loop-state"></span>
       </div>
+      <button class="pbtn tr-btn" id="tr-btn" type="button" hidden aria-controls="tr-panel" aria-expanded="false">Transcript</button>
     </div>
   </div>
   <audio id="audio" preload="metadata"></audio>

@@ -215,3 +215,29 @@ kbd { font: 600 12px var(--mono); padding: 1px 6px; border-radius: 6px; border: 
   .p-tools { flex-wrap: wrap; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- live transcript ---------- */
+.tr-panel { position: fixed; left: 0; right: 0; bottom: var(--player-h, 74px); z-index: 29; height: min(46vh, 440px); display: flex; flex-direction: column; background: var(--paper); border-top: 1px solid var(--rule-strong); box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .7); }
+.tr-head { max-width: 1240px; width: 100%; margin: 0 auto; padding: 12px max(16px, 4vw) 8px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tr-title { font: 400 24px/1 var(--serif); }
+.tr-note { font: 500 11px var(--mono); color: var(--muted); margin-left: 10px; }
+.tr-tools { display: flex; gap: 6px; }
+.tr-tools .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.tr-body { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+.tr-text { max-width: 860px; margin: 0 auto; padding: 4px max(16px, 4vw) 40vh; }
+.tl { margin: 0 0 14px; font-size: 19px; line-height: 1.75; color: var(--muted); }
+.tl .sp { display: block; font: 600 11.5px var(--mono); color: var(--muted); letter-spacing: .02em; margin-bottom: 2px; }
+.w { cursor: pointer; border-radius: 4px; padding: 0 1px; transition: color .15s ease, background-color .15s ease; }
+.w:hover { text-decoration: underline; text-decoration-color: var(--rule-strong); }
+.w.said { color: var(--ink); }
+.w.now { color: var(--on-accent); background: var(--accent-fill, var(--accent)); font-weight: 600; }
+.tl.live { color: var(--ink-2); }
+.tr-btn { padding: 0 14px; font-weight: 600; }
+.tr-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.tag.tr { color: var(--ink-2); }
+body.has-tr { padding-bottom: calc(96px + min(46vh, 440px)); }
+@media (max-width: 760px) { .tl { font-size: 17px; } .tr-note { display: none; } .tr-panel { height: 42vh; } }
+@media (prefers-reduced-motion: reduce) { .tr-body { scroll-behavior: auto; } }
+.show-tags { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.foot-in { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; }
+.foot-in a { color: var(--accent); }

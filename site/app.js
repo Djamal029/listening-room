@@ -107,11 +107,12 @@
       <section class="intro">
         <div>
           <h1>Train your ear on <em>real</em> English.</h1>
-          <p class="lede">Podcasts about statistics, machine learning, medicine, finance, history and more, at native speed. Slow them down, repeat a sentence until you catch every word, and keep the new vocabulary.</p>
+          <p class="lede">Learn English easily with subjects that speak to you: statistics, machine learning, medicine, finance, consulting, communication, sport and more, at native speed. Slow them down, follow the live transcript word by word, repeat a sentence until you catch every word, and keep the new vocabulary.</p>
         </div>
         <div class="figures">
           <div class="figure"><b>${live.length}</b><span>podcasts</span></div>
           <div class="figure"><b>${ov.groups.length}</b><span>themes</span></div>
+          <div class="figure"><b>${all.reduce((s, f) => s + (f.tr || 0), 0)}</b><span>live transcripts</span></div>
           <div class="figure"><b>${fresh}</b><span>new this week</span></div>
         </div>
       </section>
@@ -126,6 +127,7 @@
         <input class="field" id="q" type="search" placeholder="Search a podcast, a host or a topic" value="${esc(query)}" autocomplete="off" aria-label="Search podcasts">
         <div class="pill-row" role="group" aria-label="Themes">
           <button class="pill" type="button" data-theme="all" aria-pressed="${theme === "all"}">All<span class="num">${live.length}</span></button>
+          <button class="pill" type="button" data-theme="tr" aria-pressed="${theme === "tr"}">With live transcript<span class="num">${live.filter((f) => f.tr).length}</span></button>
           ${ov.groups.map((g) => `<button class="pill" type="button" data-theme="${g.id}" aria-pressed="${theme === g.id}">${esc(g.title)}<span class="num">${g.feeds.filter((f) => f.ok).length}</span></button>`).join("")}
         </div>
       </section>
@@ -143,9 +145,9 @@
   function renderShelves() {
     const q = query.trim().toLowerCase();
     const html = overview.groups
-      .filter((g) => theme === "all" || g.id === theme)
+      .filter((g) => theme === "all" || theme === "tr" || g.id === theme)
       .map((g) => {
-        const feeds = g.feeds.filter((f) => f.ok && (!q || `${f.name} ${f.by} ${g.title}`.toLowerCase().includes(q)));
+        const feeds = g.feeds.filter((f) => f.ok && (theme !== "tr" || f.tr) && (!q || `${f.name} ${f.by} ${g.title}`.toLowerCase().includes(q)));
         if (!feeds.length) return "";
         return `
           <section class="shelf">
@@ -158,7 +160,7 @@
                 ${img(f.image, f.name + " cover")}
                 <span class="show-name">${esc(f.name)}</span>
                 <span class="show-by">${esc(f.by)}</span>
-                ${status(f.latest)}
+                <span class="show-tags">${status(f.latest)}${f.tr ? `<span class="tag tr">transcripts</span>` : ""}</span>
               </a>`).join("")}</div>
           </section>`;
       }).join("");
@@ -212,6 +214,7 @@
               <span>${esc(longDate(ep.date))}</span>
               ${ep.duration ? `<span>${length(ep.duration)}</span>` : ""}
               ${state.done[ep.id] ? `<span class="tag new">listened</span>` : pos > 5 ? `<span class="bar" title="${clock(pos)}"><i style="width:${pct}%"></i></span>` : ""}
+              ${ep.tr ? `<span class="tag tr">live transcript</span>` : ""}
               ${note ? `<span class="tag archive">notes</span>` : ""}
             </div>
           </div>
@@ -219,6 +222,7 @@
         </div>
         <div class="ep-body">
           <div class="ep-links">
+            ${ep.tr ? `<button class="btn sm primary follow-tr" type="button">Listen with the transcript</button>` : ""}
             ${ep.link ? `<a class="btn sm" href="${esc(ep.link)}" target="_blank" rel="noopener">Episode page${transcriptHint}</a>` : ""}
             ${ep.transcript ? `<a class="btn sm" href="${esc(ep.transcript)}" target="_blank" rel="noopener">Transcript</a>` : ""}
             <button class="btn sm toggle-done" type="button">${state.done[ep.id] ? "Mark as not listened" : "Mark as listened"}</button>
@@ -237,6 +241,7 @@
     const ep = currentFeed.episodes[+li.dataset.i];
     $(".ep-row", li).addEventListener("click", (e) => { if (!e.target.closest(".ep-play")) li.classList.toggle("is-open"); });
     $(".ep-play", li).addEventListener("click", () => { play(ep, currentFeed); li.classList.add("is-open"); });
+    $(".follow-tr", li)?.addEventListener("click", () => { play(ep, currentFeed); openTranscript(); });
     $(".toggle-done", li).addEventListener("click", () => {
       if (state.done[ep.id]) delete state.done[ep.id]; else state.done[ep.id] = true;
       save("done"); redrawEpisode(+li.dataset.i);
@@ -325,6 +330,11 @@
       player.hidden = false;
       document.body.classList.add("has-player");
       state.last = { ep, show: show.name, feed: show.id, cover: show.image || "" }; save("last");
+      transcript = null;
+      $("#tr-btn").hidden = !ep.tr;
+      if (!ep.tr) closeTranscript();
+      else if (!$("#tr-panel").hidden) loadTranscript();
+      sizePlayer();
     }
     audio.playbackRate = state.speed;
     audio.play().catch(() => {});
@@ -363,6 +373,7 @@
     const t = audio.currentTime;
     if (loopA !== null && loopB !== null && t >= loopB) { audio.currentTime = loopA; return; }
     $("#t-cur").textContent = clock(t);
+    syncTranscript(t);
     if (!seeking && audio.duration) $("#seek").value = Math.round((t / audio.duration) * 1000);
     if (!audio.paused && lastT !== null) {
       const dt = t - lastT;
@@ -394,6 +405,111 @@
     else if (k === "l") clearLoop();
   });
   window.addEventListener("pagehide", persist);
+
+  // ---------- live transcript ----------
+  // Lines come from the publisher's time-coded transcript (VTT, SRT or JSON), converted by build.py.
+  // Each word has a start time (exact when the publisher gives word timings, spread over the line otherwise).
+  let transcript = null, words = [], wordEls = [], lineOf = [], nowIdx = -1, liveLine = -1, follow = true, userScrollAt = 0;
+  const panel = $("#tr-panel"), body = $("#tr-body");
+
+  function sizePlayer() {
+    document.documentElement.style.setProperty("--player-h", player.offsetHeight + "px");
+  }
+  window.addEventListener("resize", sizePlayer);
+
+  async function loadTranscript() {
+    if (!playing?.ep.tr) return;
+    const epId = playing.ep.id;
+    body.innerHTML = `<div class="tr-text"><p class="muted">Loading the transcript…</p></div>`;
+    try {
+      const r = await fetch(`data/${playing.ep.tr}`);
+      if (!r.ok) throw new Error();
+      const data = await r.json();
+      if (playing?.ep.id !== epId) return;
+      transcript = data;
+      renderTranscript();
+    } catch {
+      body.innerHTML = `<div class="tr-text"><p class="muted">The transcript of this episode could not be loaded.</p></div>`;
+    }
+  }
+
+  function renderTranscript() {
+    words = []; lineOf = [];
+    let prevSp = null;
+    const html = transcript.lines.map((ln, li) => {
+      const sp = ln.sp && ln.sp !== prevSp ? `<span class="sp">${esc(ln.sp)}</span>` : "";
+      prevSp = ln.sp || prevSp;
+      const ws = ln.w.map(([t, w]) => { const i = words.push(t) - 1; lineOf.push(li); return `<span class="w" data-i="${i}">${esc(w)}</span>`; }).join(" ");
+      return `<p class="tl" data-l="${li}">${sp}${ws}</p>`;
+    }).join("");
+    body.innerHTML = `<div class="tr-text">${html}</div>`;
+    wordEls = $$(".w", body);
+    nowIdx = -1; liveLine = -1;
+    syncTranscript(audio.currentTime, true);
+  }
+
+  // Last word whose start time is before t (binary search)
+  function wordAt(t) {
+    let lo = 0, hi = words.length - 1, ans = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (words[mid] <= t + 0.05) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans;
+  }
+
+  function syncTranscript(t, force = false) {
+    if (!transcript || panel.hidden || !wordEls.length) return;
+    const i = wordAt(t);
+    if (i === nowIdx && !force) return;
+    const lines = $$(".tl", body);
+    const li = i >= 0 ? lineOf[i] : -1;
+    if (li !== liveLine || force) {
+      // reset the previous line, then mark every earlier word as said
+      $$(".w.said, .w.now", body).forEach((el) => el.classList.remove("said", "now"));
+      lines.forEach((p) => p.classList.remove("live"));
+      for (let k = 0; k <= i; k++) wordEls[k].classList.add("said");
+      if (li >= 0) lines[li].classList.add("live");
+      liveLine = li;
+    } else {
+      const from = Math.min(nowIdx, i), to = Math.max(nowIdx, i);
+      for (let k = Math.max(0, from); k <= to; k++) wordEls[k].classList.toggle("said", k <= i);
+    }
+    if (nowIdx >= 0 && wordEls[nowIdx]) wordEls[nowIdx].classList.remove("now");
+    if (i >= 0) wordEls[i].classList.add("now");
+    nowIdx = i;
+    if (follow && i >= 0 && Date.now() - userScrollAt > 4000) {
+      const el = wordEls[i], top = el.offsetTop - body.clientHeight * 0.35;
+      if (Math.abs(body.scrollTop - top) > 24) body.scrollTo({ top });
+    }
+  }
+
+  body.addEventListener("click", (e) => {
+    const w = e.target.closest(".w");
+    if (!w || !playing) return;
+    audio.currentTime = Math.max(0, words[+w.dataset.i] - 0.05);
+    lastT = null;
+    if (audio.paused) audio.play().catch(() => {});
+  });
+  ["wheel", "touchmove"].forEach((ev) => body.addEventListener(ev, () => (userScrollAt = Date.now()), { passive: true }));
+
+  function openTranscript() {
+    if (!playing?.ep.tr) return;
+    panel.hidden = false;
+    document.body.classList.add("has-tr");
+    $("#tr-btn").setAttribute("aria-expanded", "true");
+    sizePlayer();
+    if (!transcript) loadTranscript(); else syncTranscript(audio.currentTime, true);
+  }
+  function closeTranscript() {
+    panel.hidden = true;
+    document.body.classList.remove("has-tr");
+    $("#tr-btn").setAttribute("aria-expanded", "false");
+  }
+  $("#tr-btn").addEventListener("click", () => (panel.hidden ? openTranscript() : closeTranscript()));
+  $("#tr-close").addEventListener("click", closeTranscript);
+  $("#tr-follow").addEventListener("click", (e) => {
+    follow = !follow;
+    e.currentTarget.setAttribute("aria-pressed", String(follow));
+    if (follow) { userScrollAt = 0; syncTranscript(audio.currentTime, true); }
+  });
 
   renderToday();
   loopUI();

@@ -623,6 +623,98 @@
           "name": "Lenny's Podcast",
           "by": "Lenny Rachitsky",
           "url": "https://api.substack.com/feed/podcast/10845.rss"
+        },
+        {
+          "id": "masters-of-scale",
+          "name": "Masters of Scale",
+          "by": "Reid Hoffman",
+          "url": "https://rss.art19.com/masters-of-scale"
+        },
+        {
+          "id": "diary-ceo",
+          "name": "The Diary of a CEO",
+          "by": "Steven Bartlett",
+          "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn"
+        }
+      ]
+    },
+    {
+      "id": "consulting",
+      "title": "Consulting and strategy",
+      "hint": "How consultants and executives frame problems and make decisions.",
+      "feeds": [
+        {
+          "id": "mckinsey",
+          "name": "The McKinsey Podcast",
+          "by": "McKinsey & Company",
+          "url": "https://www.omnycontent.com/d/playlist/708664bd-6843-4623-8066-aede00ce0c8a/3f6f52af-fba1-496d-b11b-af040139456a/bfe0b44a-082f-495a-952a-af0401394590/podcast.rss"
+        },
+        {
+          "id": "bcg-so-what",
+          "name": "The So What from BCG",
+          "by": "Boston Consulting Group",
+          "url": "https://feeds.captivate.fm/the-so-what-from-bcg/"
+        },
+        {
+          "id": "hbr-ideacast",
+          "name": "HBR IdeaCast",
+          "by": "Harvard Business Review",
+          "url": "http://feeds.harvardbusiness.org/harvardbusiness/ideacast"
+        },
+        {
+          "id": "knowledge-project",
+          "name": "The Knowledge Project",
+          "by": "Shane Parrish",
+          "url": "https://feeds.megaphone.fm/FSMI7575968096"
+        }
+      ]
+    },
+    {
+      "id": "comm",
+      "title": "Communication and public speaking",
+      "hint": "Presenting, persuading, telling a story with data: English for meetings and talks.",
+      "feeds": [
+        {
+          "id": "think-fast",
+          "name": "Think Fast, Talk Smart",
+          "by": "Matt Abrahams, Stanford GSB",
+          "url": "https://feeds.transistor.fm/think-fast-talk-smart-communication-techniques"
+        },
+        {
+          "id": "ted-radio-hour",
+          "name": "TED Radio Hour",
+          "by": "NPR",
+          "url": "https://feeds.npr.org/510298/podcast.xml"
+        },
+        {
+          "id": "ted",
+          "name": "TED Talks Daily",
+          "by": "TED",
+          "url": "https://feeds.feedburner.com/TEDTalks_audio"
+        },
+        {
+          "id": "policyviz",
+          "name": "The PolicyViz Podcast",
+          "by": "Jon Schwabish",
+          "url": "https://feeds.zencastr.com/f/-k6yUlMb.rss"
+        },
+        {
+          "id": "art-of-charm",
+          "name": "The Art of Charm",
+          "by": "AJ Harbinger and Johnny Dzubak",
+          "url": "https://feeds.megaphone.fm/TAOC1506947885"
+        },
+        {
+          "id": "three-english-experts",
+          "name": "Three English Experts",
+          "by": "Rebecca Deacon and colleagues",
+          "url": "https://letscast.fm/podcasts/three-english-experts-english-confidence-for-german-professionals-9ce6ab09/feed"
+        },
+        {
+          "id": "experts-speak-english",
+          "name": "Experts! Speak English!",
+          "by": "Corinne Wilhelm",
+          "url": "https://letscast.fm/podcasts/experts-speak-english-how-to-talk-your-way-into-an-international-career-without-the-bullxxit-99f4c090/feed"
         }
       ]
     },
@@ -632,16 +724,16 @@
       "hint": "Meetings, management, careers: useful professional vocabulary.",
       "feeds": [
         {
-          "id": "hbr-ideacast",
-          "name": "HBR IdeaCast",
-          "by": "Harvard Business Review",
-          "url": "http://feeds.harvardbusiness.org/harvardbusiness/ideacast"
-        },
-        {
           "id": "coaching-leaders",
           "name": "Coaching for Leaders",
           "by": "Dave Stachowiak",
           "url": "https://feeds.podcastmirror.com/coaching-for-leaders"
+        },
+        {
+          "id": "worklife",
+          "name": "WorkLife",
+          "by": "Adam Grant, TED",
+          "url": "https://feeds.feedburner.com/WorklifeWithAdamGrant"
         }
       ]
     },
@@ -667,12 +759,6 @@
           "name": "Short Wave",
           "by": "NPR",
           "url": "https://feeds.npr.org/510351/podcast.xml"
-        },
-        {
-          "id": "ted",
-          "name": "TED Talks Daily",
-          "by": "TED",
-          "url": "https://feeds.feedburner.com/TEDTalks_audio"
         },
         {
           "id": "radiolab",
@@ -721,6 +807,12 @@
           "name": "Ologies",
           "by": "Alie Ward",
           "url": "https://feeds.simplecast.com/FO6kxYGj"
+        },
+        {
+          "id": "unexpected-elements",
+          "name": "Unexpected Elements",
+          "by": "BBC World Service",
+          "url": "https://podcasts.files.bbci.co.uk/p016tmt2.rss"
         }
       ]
     },
@@ -752,6 +844,12 @@
           "name": "Health Check",
           "by": "BBC World Service",
           "url": "https://podcasts.files.bbci.co.uk/p002vsyw.rss"
+        },
+        {
+          "id": "speaking-psych",
+          "name": "Speaking of Psychology",
+          "by": "American Psychological Association",
+          "url": "https://feeds.megaphone.fm/AMERICANPSYCHOLOGICALASSOCIATION9933181801"
         }
       ]
     },
@@ -880,13 +978,25 @@
           "name": "Post Reports",
           "by": "The Washington Post",
           "url": "https://podcast.posttv.com/itunes/post-reports.xml"
+        },
+        {
+          "id": "the-intelligence",
+          "name": "The Intelligence",
+          "by": "The Economist",
+          "url": "https://feeds.acast.com/public/shows/d556eb54-6160-4c85-95f4-47d9f5216c49"
+        },
+        {
+          "id": "bbc-documentary",
+          "name": "The Documentary Podcast",
+          "by": "BBC World Service",
+          "url": "https://podcasts.files.bbci.co.uk/p02nq0lx.rss"
         }
       ]
     },
     {
       "id": "sport",
       "title": "Sport",
-      "hint": "Basketball and sport talk: fast, informal, idioms.",
+      "hint": "Football, basketball, tennis, Formula 1, cricket: fast, informal English full of idioms.",
       "feeds": [
         {
           "id": "lowe-post",
@@ -911,6 +1021,60 @@
           "name": "The Hoop Collective",
           "by": "Brian Windhorst, ESPN",
           "url": "https://feeds.megaphone.fm/ESP4033296397"
+        },
+        {
+          "id": "football-weekly",
+          "name": "Football Weekly",
+          "by": "The Guardian",
+          "url": "https://www.theguardian.com/football/series/footballweekly/podcast.xml"
+        },
+        {
+          "id": "football-daily",
+          "name": "Football Daily",
+          "by": "BBC Radio 5 Live",
+          "url": "https://podcasts.files.bbci.co.uk/p02nrsln.rss"
+        },
+        {
+          "id": "chequered-flag",
+          "name": "F1: Chequered Flag",
+          "by": "BBC Radio 5 Live",
+          "url": "https://podcasts.files.bbci.co.uk/p02nrsjn.rss"
+        },
+        {
+          "id": "tennis-podcast",
+          "name": "The Tennis Podcast",
+          "by": "David Law, Catherine Whitaker, Matt Roberts",
+          "url": "https://feeds.acast.com/public/shows/the-tennis-podcast"
+        },
+        {
+          "id": "tailenders",
+          "name": "Tailenders",
+          "by": "BBC Radio 5 Live (cricket)",
+          "url": "https://podcasts.files.bbci.co.uk/p02pcb4w.rss"
+        },
+        {
+          "id": "totally-football",
+          "name": "The Totally Football Show",
+          "by": "James Richardson, The Athletic",
+          "url": "https://feeds.acast.com/public/shows/6818cd43eb146d8e35d312c7"
+        },
+        {
+          "id": "the-sweeper",
+          "name": "The Sweeper",
+          "by": "World football",
+          "url": "https://feeds.megaphone.fm/COMG5706895049"
+        },
+        {
+          "id": "beyond-the-grid",
+          "name": "F1 Beyond The Grid",
+          "by": "Formula 1",
+          "url": "https://audioboom.com/channels/4964339.rss"
+        },
+        {
+          "id": "cycling-podcast",
+          "name": "The Cycling Podcast",
+          "by": "The Cycling Podcast",
+          "url": "https://audioboom.com/channels/1405050.rss"
         }
       ]
     }
