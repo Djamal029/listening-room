@@ -13,7 +13,7 @@
     set(k, v) { try { localStorage.setItem("lr:" + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
   };
   const state = {
-    pos: store.get("pos", {}), done: store.get("done", {}), trAuto: store.get("trAuto", true), 
+    pos: store.get("pos", {}), done: store.get("done", {}), trAuto: store.get("trAuto", true), autoNext: store.get("autoNext", true), 
     speed: store.get("speed", 1), last: store.get("last", null),
   };
   const save = (k) => store.set(k, state[k]);
@@ -353,11 +353,37 @@
   audio.addEventListener("play", () => { player.classList.add("is-playing"); lastT = null; });
   audio.addEventListener("pause", () => { player.classList.remove("is-playing"); persist(); });
   audio.addEventListener("loadedmetadata", () => { $("#t-dur").textContent = clock(audio.duration); });
-  audio.addEventListener("ended", () => {
+  audio.addEventListener("ended", async () => {
     if (!playing) return;
-    state.done[playing.ep.id] = true; save("done"); delete state.pos[playing.ep.id]; save("pos");
-    const i = currentFeed?.episodes.findIndex((e) => e.id === playing.ep.id);
+    const finished = playing;
+    state.done[finished.ep.id] = true; save("done"); delete state.pos[finished.ep.id]; save("pos");
+    const i = currentFeed?.episodes.findIndex((e) => e.id === finished.ep.id);
     if (i >= 0) redrawEpisode(i);
+    if (state.autoNext) await playNext(finished);
+  });
+
+  // Next episode of the same podcast, going down the list (older episodes), skipping those already listened.
+  // When "Only episodes with a live transcript" is ticked, the next one with a transcript is chosen.
+  async function playNext(finished) {
+    let feed;
+    try { feed = await getFeed(finished.show.id); } catch { return; }
+    const eps = feed.episodes;
+    const from = eps.findIndex((e) => e.id === finished.ep.id);
+    const ok = (e) => !state.done[e.id] && (!epOnlyTr || e.tr);
+    const next = eps.slice(from + 1).find(ok) || eps.slice(0, Math.max(from, 0)).find(ok);
+    if (!next) return;
+    play(next, { id: feed.id, name: feed.name, image: feed.image });
+    if (currentFeed?.id === feed.id) {
+      const li = $(`.ep[data-i="${eps.indexOf(next)}"]`);
+      li?.classList.add("is-open");
+      li?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }
+  const autoBtn = $("#auto-next");
+  autoBtn.setAttribute("aria-pressed", String(state.autoNext));
+  autoBtn.addEventListener("click", () => {
+    state.autoNext = !state.autoNext; save("autoNext");
+    autoBtn.setAttribute("aria-pressed", String(state.autoNext));
   });
   audio.addEventListener("timeupdate", () => {
     const t = audio.currentTime;

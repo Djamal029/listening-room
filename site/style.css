@@ -260,3 +260,7 @@ body.has-tr { padding-bottom: calc(96px + min(54vh, 520px)); }
 .pill.toggle { display: inline-flex; align-items: center; gap: 8px; }
 .pill.toggle .box { width: 14px; height: 14px; border-radius: 4px; border: 1.5px solid currentColor; display: inline-block; position: relative; }
 .pill.toggle[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 3.5px; top: 0.5px; width: 4px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+.auto-next { padding: 0 12px; font-size: 12.5px; }
+.auto-next[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.auto-next[aria-pressed="false"] { opacity: .6; text-decoration: line-through; }
