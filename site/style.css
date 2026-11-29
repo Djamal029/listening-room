@@ -264,3 +264,22 @@ body.has-tr { padding-bottom: calc(96px + min(54vh, 520px)); }
 .auto-next { padding: 0 12px; font-size: 12.5px; }
 .auto-next[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .auto-next[aria-pressed="false"] { opacity: .6; text-decoration: line-through; }
+
+/* manual alignment of the transcript with the audio */
+.tr-tools { flex-wrap: wrap; justify-content: flex-end; }
+.tr-sync { display: inline-flex; align-items: center; gap: 4px; margin-right: 6px; }
+.tr-sync .num { font-size: 11.5px; color: var(--muted); min-width: 58px; text-align: center; }
+.tr-sync .btn[aria-pressed="true"] { background: var(--accent-fill, var(--accent)); color: var(--on-accent); border-color: transparent; }
+.tr-panel.syncing .tr-body { outline: 2px dashed var(--accent); outline-offset: -6px; cursor: crosshair; }
+.tr-panel.syncing .tr-text::before { content: "Click the word you are hearing right now"; display: block; position: sticky; top: 0; z-index: 1; padding: 8px 14px; margin-bottom: 8px; border-radius: 10px; background: var(--accent-fill, var(--accent)); color: var(--on-accent); font-weight: 600; }
+@media (max-width: 760px) { .tr-sync .num { min-width: 44px; } }
+.tr-head { flex-wrap: nowrap; }
+.tr-title { white-space: nowrap; }
+.tr-note { white-space: nowrap; }
+.tr-tools { flex-wrap: nowrap; }
+@media (max-width: 1180px) { .tr-note { display: none; } }
+@media (max-width: 760px) { .tr-head { flex-wrap: wrap; } .tr-tools { flex-wrap: wrap; justify-content: flex-start; } #tr-repeat { font-size: 0; } #tr-repeat::before { content: "↺ Repeat"; font-size: 13px; } }
+.time { min-width: 60px; }
+@media (min-width: 1001px) { .player-in { grid-template-columns: minmax(150px, 1fr) auto minmax(320px, 1.6fr) auto; gap: 18px; } }
+.p-seek input { min-width: 80px; }
+.p-tools { gap: 12px; }

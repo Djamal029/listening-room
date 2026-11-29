@@ -13,7 +13,7 @@
     set(k, v) { try { localStorage.setItem("lr:" + k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
   };
   const state = {
-    pos: store.get("pos", {}), done: store.get("done", {}), trAuto: store.get("trAuto", true), autoNext: store.get("autoNext", true), 
+    pos: store.get("pos", {}), done: store.get("done", {}), trAuto: store.get("trAuto", true), autoNext: store.get("autoNext", true), trOffset: store.get("trOffset", {}), 
     speed: store.get("speed", 1), last: store.get("last", null),
   };
   const save = (k) => store.set(k, state[k]);
@@ -469,9 +469,21 @@
     return ans;
   }
 
+  const offset = () => (playing && state.trOffset[playing.ep.id]) || 0;
+  function showOffset() {
+    const o = offset();
+    $("#tr-offset").textContent = o ? `${o > 0 ? "+" : ""}${o.toFixed(1)} s` : "in sync";
+  }
+  function setOffset(v) {
+    if (!playing) return;
+    v = Math.round(v * 10) / 10;
+    if (Math.abs(v) < 0.05) delete state.trOffset[playing.ep.id]; else state.trOffset[playing.ep.id] = v;
+    save("trOffset"); showOffset(); syncTranscript(audio.currentTime, true);
+  }
+
   function syncTranscript(t, force = false) {
     if (!transcript || panel.hidden || !wordEls.length) return;
-    const i = wordAt(t);
+    const i = wordAt(t - offset());
     if (i === nowIdx && !force) return;
     const lines = $$(".tl", body);
     const li = i >= 0 ? lineOf[i] : -1;
@@ -498,7 +510,12 @@
   body.addEventListener("click", (e) => {
     const w = e.target.closest(".w");
     if (!w || !playing) return;
-    audio.currentTime = Math.max(0, words[+w.dataset.i] - 0.05);
+    if (syncMode) {   // "this is the word I hear now"
+      setOffset(audio.currentTime - words[+w.dataset.i]);
+      syncMode = false; panel.classList.remove("syncing"); $("#tr-sync").setAttribute("aria-pressed", "false");
+      return;
+    }
+    audio.currentTime = Math.max(0, words[+w.dataset.i] + offset() - 0.05);
     lastT = null;
     if (audio.paused) audio.play().catch(() => {});
   });
@@ -511,6 +528,7 @@
     document.body.classList.add("has-tr");
     $("#tr-btn").setAttribute("aria-expanded", "true");
     sizePlayer();
+    showOffset();
     if (!transcript) loadTranscript(); else syncTranscript(audio.currentTime, true);
   }
   function closeTranscript(byUser = false) {
@@ -522,6 +540,14 @@
   $("#tr-btn").addEventListener("click", () => (panel.hidden ? openTranscript(true) : closeTranscript(true)));
   $("#tr-close").addEventListener("click", () => closeTranscript(true));
   $("#tr-repeat").addEventListener("click", repeatLine);
+  let syncMode = false;
+  $("#tr-sync").addEventListener("click", (e) => {
+    syncMode = !syncMode;
+    panel.classList.toggle("syncing", syncMode);
+    e.currentTarget.setAttribute("aria-pressed", String(syncMode));
+  });
+  $("#tr-minus").addEventListener("click", () => setOffset(offset() - 1));
+  $("#tr-plus").addEventListener("click", () => setOffset(offset() + 1));
   audio.addEventListener("seeked", () => syncTranscript(audio.currentTime, true));
 
   // Replays the sentence being spoken (from the first word of the current line)
@@ -529,7 +555,7 @@
     if (!playing) return;
     if (transcript && liveLine >= 0) {
       const first = lineOf.indexOf(liveLine);
-      audio.currentTime = Math.max(0, words[first] - 0.15);
+      audio.currentTime = Math.max(0, words[first] + offset() - 0.15);
     } else {
       audio.currentTime = Math.max(0, audio.currentTime - 5);
     }

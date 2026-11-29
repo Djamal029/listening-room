@@ -205,11 +205,34 @@ def _lines_from_json(raw: str) -> list[dict]:
     return lines
 
 
-def fetch_transcript(feed_id: str, key: str, timed: dict) -> str | None:
+TR_MAX_LINE_AVG = 20.0   # seconds: coarser timings make word highlighting meaningless
+TR_COVER_MIN, TR_COVER_MAX = 0.6, 1.15   # transcript end / audio duration
+
+
+def transcript_ok(lines: list[dict], duration: int | None) -> bool:
+    """Rejects transcripts whose timing is too coarse, or whose length does not fit the audio."""
+    if len(lines) < 5:
+        return False
+    avg = sum(ln["e"] - ln["s"] for ln in lines) / len(lines)
+    if avg > TR_MAX_LINE_AVG:
+        return False
+    if duration:
+        cover = lines[-1]["e"] / duration
+        if not TR_COVER_MIN <= cover <= TR_COVER_MAX:
+            return False
+    return True
+
+
+def fetch_transcript(feed_id: str, key: str, timed: dict, duration: int | None = None) -> str | None:
     """Download and convert one transcript. Returns its path relative to site/data, or None."""
     rel = f"tr/{feed_id}/{key}.json"
     path = OUT / rel
     if path.exists():
+        try:
+            if not transcript_ok(json.loads(path.read_text(encoding="utf-8"))["lines"], duration):
+                return None
+        except (ValueError, KeyError):
+            return None
         with _tr_lock:
             _tr_used[0] += path.stat().st_size
         return rel
@@ -222,7 +245,7 @@ def fetch_transcript(feed_id: str, key: str, timed: dict) -> str | None:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 raw = resp.read(TR_MAX_BYTES).decode("utf-8", "replace")
             lines = _lines_from_json(raw) if kind == "json" else _lines_from_cues(_cues_text(raw))
-            if len(lines) >= 5:
+            if transcript_ok(lines, duration):
                 blob = json.dumps({"lines": lines}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                 with _tr_lock:
                     if _tr_used[0] + len(blob) > TR_BUDGET_BYTES:
@@ -242,7 +265,7 @@ def attach_transcripts(out: dict) -> None:
         timed = ep.pop("_timed", {})
         if timed and done < TR_PER_FEED:
             key = hashlib.sha1(ep["id"].encode("utf-8")).hexdigest()[:16]
-            rel = fetch_transcript(out["id"], key, timed)
+            rel = fetch_transcript(out["id"], key, timed, ep.get("duration"))
             if rel:
                 ep["tr"] = rel
                 done += 1
