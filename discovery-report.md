@@ -1,39 +1,163 @@
-# Discovery report, 2026-11-28
+# Discovery report, 2026-12-02
 
-Mode: apply.
+Mode: apply, prune.
 
-## Various
+## Removed
 
-1033 directory results, 90 checked, 30 added.
+- The Pragmatic Engineer (Data science and programming): unreadable (HTTPError)
+- The Flying Frisby - money, markets and more (Finance and markets): unreadable (HTTPError)
+- The Space Show by Dr. David Livingston (Business and technology): unreadable (HTTPError)
+- Mendelspod Podcast (Science and ideas): unreadable (HTTPError)
+- The Permaculture Vine (Society and stories): unreadable (HTTPError)
+- The Origins Podcast with Lawrence Krauss (Politics and government): unreadable (HTTPError)
+- The Double Pivot: Soccer analysis, analytics, and commentary (Politics and government): unreadable (HTTPError)
 
-- The How To Podcast Series - Podcast Co-Hosts, Practical Podcasting Tips, and Pod, by Dave Campbell - Podcast Coach, Cheerleader and Podcast Community Advocate (last episode 2026-11-28, timed transcripts)
-- Daily Positive Motivation, by SoundM (last episode 2026-11-25, timed transcripts)
-- How to Be a Better Human, by TED (last episode 2026-11-23)
-- Smarter Podcasting: How To Use Podcasting For Business Growth, by Seven Million Bikes Podcasts (last episode 2026-11-25, timed transcripts)
-- Are You Quizzing Me?, by Vineeth Nair and Aditya Kashyap (last episode 2026-11-06, timed transcripts)
-- Backseat Trivia Rumble – Trivia for Kids, Family Quiz & Travel Games, by Backseat Trivia Rumble | Family Entertainment & Kids Trivia (last episode 2026-11-27, timed transcripts)
-- Interview Podcast – Echoes, by Interview Podcast – Echoes (last episode 2026-11-19)
-- PRX: Echoes Interview Podcast, by PRX: Echoes Interview Podcast (last episode 2026-11-19)
-- Game Scoop!, by IGN & Geek Media (last episode 2026-11-26)
-- For The Girls, by Victoria Perciballi (last episode 2026-11-27, timed transcripts)
-- Tony Jones Show, by RI Free Radio (last episode 2026-10-30, timed transcripts)
-- Foundations of Amateur Radio, by Onno (VK6FLAB) (last episode 2026-11-28)
-- Triple M Rock, by Triple M (last episode 2026-11-26)
-- For You From Eve, by For You From Eve (last episode 2026-11-20)
-- The Spiel, by Stephen Conway (last episode 2026-11-25)
-- Talking Metal, by Talking Metal (last episode 2026-11-24)
-- The Incomparable Game Show, by The Incomparable (last episode 2026-11-25)
-- Brink Of Reality | Australian Survivor Podcast, by Ryan Brink (last episode 2026-05-21)
-- How to Survive the End of the World, by How to Survive the End of the World (last episode 2026-11-27)
-- PeerView Oncology & Hematology CME/CNE/CPE Audio Podcast, by PVI, PeerView Institute for Medical Education (last episode 2026-11-25)
-- TooFatLardies Oddcast, by TooFatLardies (last episode 2026-10-13)
-- PeerView Family Medicine & General Practice CME/CNE/CPE Audio Podcast, by PVI, PeerView Institute for Medical Education (last episode 2026-11-25)
-- PeerVoice Internal Medicine Audio, by PeerVoice (last episode 2026-11-27)
-- MTGGoldfish Podcast, by MTGGoldfish (last episode 2026-11-23)
-- The Sharegiving Secret: How to Survive Family Caregiving, by Deborah Greenhut, PH.D. (last episode 2026-05-26, timed transcripts)
-- Ken and Robin Talk About Stuff, by Kenneth Hite and Robin D Laws (last episode 2026-11-27)
-- The Minimalists, by Joshua Fields Millburn, Ryan Nicodemus, T.K. Coleman (last episode 2026-11-23)
-- Pop Shop Podcast, by Billboard (last episode 2026-11-25)
-- WDW MainStreet, by Doug Davis (last episode 2026-11-22)
-- Adventure Rider Radio – Motorcycle Podcast, by Adventure Rider Radio | Adventure Motorcycling (last episode 2026-11-27)
+## Learner English
+
+247 directory results, 3 checked, 0 added.
+
+Nothing new.
+
+## Statistics and causal inference
+
+76 directory results, 1 checked, 0 added.
+
+Nothing new.
+
+## Data science and programming
+
+165 directory results, 6 checked, 2 added.
+
+- Merge Conflict, by soundbite.fm (last episode 2026-11-30)
+- The Bike Shed, by thoughtbot (last episode 2026-11-24)
+
+## Finance and markets
+
+241 directory results, 3 checked, 0 added.
+
+Nothing new.
+
+## Economics
+
+106 directory results, 3 checked, 1 added.
+
+- This Wreckage, by Sean KB and AP Andy (last episode 2026-11-25)
+
+## Business and technology
+
+246 directory results, 3 checked, 1 added.
+
+- Leaders Worth Knowing Podcast, by Leaders (last episode 2026-12-01)
+
+## Entrepreneurship and startups
+
+235 directory results, 3 checked, 1 added.
+
+- Play Big Faster Podcast, by Scherrie L. Prince (last episode 2026-07-23)
+
+## Marketing and sales
+
+215 directory results, 5 checked, 2 added.
+
+- The Pete Primeau Show, by Pete Primeau (last episode 2026-11-30)
+- The Alicia Branham Podcast, by Alicia Branham (last episode 2026-11-18)
+
+## Consulting and strategy
+
+109 directory results, 2 checked, 0 added.
+
+Nothing new.
+
+## Science and ideas
+
+440 directory results, 3 checked, 1 added.
+
+- Your Friendly Physicist and other Nerds: Stories from Physics and Science, by Lucas Kreuzer (last episode 2026-04-28, timed transcripts)
+
+## Molecular biology and genetics
+
+79 directory results, 1 checked, 0 added.
+
+Nothing new.
+
+## Insects and entomology
+
+87 directory results, 0 checked, 0 added.
+
+Nothing new.
+
+## Psychology and health
+
+381 directory results, 3 checked, 0 added.
+
+Nothing new.
+
+## Africa: history and today
+
+113 directory results, 0 checked, 0 added.
+
+Nothing new.
+
+## Colonisation, empires and Indigenous peoples
+
+90 directory results, 0 checked, 0 added.
+
+Nothing new.
+
+## France, in English
+
+125 directory results, 0 checked, 0 added.
+
+Nothing new.
+
+## United States
+
+202 directory results, 4 checked, 0 added.
+
+Nothing new.
+
+## Canada
+
+104 directory results, 8 checked, 1 added.
+
+- Missing & Murdered: Finding Cleo, by CBC (last episode 2026-11-30)
+
+## Society and stories
+
+231 directory results, 6 checked, 1 added.
+
+- Culture Raises US, by iHeartPodcast (last episode 2026-11-29, timed transcripts)
+
+## Travel and food
+
+209 directory results, 7 checked, 1 added.
+
+- Better German Podcast, by Susanne Schilk-Blümel (last episode 2026-11-26, timed transcripts)
+
+## News and current affairs
+
+297 directory results, 6 checked, 2 added.
+
+- Jacaranda FM Newswatch (Latest Bulletins), by Jacaranda FM (last episode 2026-12-01)
+- The Audio Long Read, by The Guardian (last episode 2026-11-30)
+
+## Politics and government
+
+312 directory results, 6 checked, 2 added.
+
+- The Global Jigsaw, by BBC World Service (last episode 2026-11-05)
+- The Anti-Dystopians, by Alina Utrata (last episode 2026-11-10)
+
+## Geography and geopolitics
+
+111 directory results, 1 checked, 0 added.
+
+Nothing new.
+
+## Comedy and conversation
+
+188 directory results, 27 checked, 2 added.
+
+- We Ride at Dawn (ish), by Dear Media (last episode 2026-11-26)
+- Musicking, by Trinity Lê (last episode 2026-09-24, timed transcripts)
 

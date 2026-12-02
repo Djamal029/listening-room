@@ -540,14 +540,6 @@
           "added": "2026-11-28"
         },
         {
-          "id": "the-pragmatic-engineer",
-          "name": "The Pragmatic Engineer",
-          "by": "Gergely Orosz",
-          "url": "https://api.substack.com/feed/podcast/458709.rss",
-          "auto": true,
-          "added": "2026-11-28"
-        },
-        {
           "id": "industrial-ai-podcast",
           "name": "Industrial AI Podcast",
           "by": "Robert Weber / Peter Seeberg",
@@ -650,6 +642,22 @@
           "url": "https://musicforprogramming.net/rss.php",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "merge-conflict",
+          "name": "Merge Conflict",
+          "by": "soundbite.fm",
+          "url": "https://www.mergeconflict.fm/rss",
+          "auto": true,
+          "added": "2026-12-02"
+        },
+        {
+          "id": "the-bike-shed",
+          "name": "The Bike Shed",
+          "by": "thoughtbot",
+          "url": "https://feeds.fireside.fm/bikeshed/rss",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -1112,7 +1120,7 @@
     {
       "id": "pharma",
       "title": "Pharma, biotech and medicine",
-      "hint": "Drug development, clinical evidence, pharmacometrics.",
+      "hint": "Drug development, clinical evidence, medicine and public health.",
       "feeds": [
         {
           "id": "pharmacometrics",
@@ -1472,14 +1480,6 @@
           "added": "2026-11-28"
         },
         {
-          "id": "the-flying-frisby-money-markets-and-more",
-          "name": "The Flying Frisby - money, markets and more",
-          "by": "Dominic Frisby",
-          "url": "https://api.substack.com/feed/podcast/741404.rss",
-          "auto": true,
-          "added": "2026-11-28"
-        },
-        {
           "id": "the-full-ratchet-tfr-venture-capital-and",
           "name": "The Full Ratchet (TFR): Venture Capital and Startup Investing Demystified",
           "by": "Nick Moran",
@@ -1759,13 +1759,21 @@
           "url": "https://feeds.megaphone.fm/investopediaexpress",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "this-wreckage",
+          "name": "This Wreckage",
+          "by": "Sean KB and AP Andy",
+          "url": "https://media.rss.com/the-antifada/feed.xml",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
     {
       "id": "business",
       "title": "Business and technology",
-      "hint": "Company stories, founders, the tech industry.",
+      "hint": "Company stories, management, the business of tech.",
       "feeds": [
         {
           "id": "acquired",
@@ -1826,14 +1834,6 @@
           "name": "The Diary of a CEO",
           "by": "Steven Bartlett",
           "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn"
-        },
-        {
-          "id": "the-space-show-by-dr-david-livingston",
-          "name": "The Space Show by Dr. David Livingston",
-          "by": "Dr. David M. Livingston",
-          "url": "https://api.substack.com/feed/podcast/4998091.rss",
-          "auto": true,
-          "added": "2026-11-28"
         },
         {
           "id": "the-ai-in-business-podcast",
@@ -1986,6 +1986,14 @@
           "url": "https://rss.buzzsprout.com/2013729.rss",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "leaders-worth-knowing-podcast",
+          "name": "Leaders Worth Knowing Podcast",
+          "by": "Leaders",
+          "url": "https://feeds.blubrry.com/feeds/leaders_podcast.xml",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -2225,6 +2233,14 @@
           "url": "https://relay.fm/tc/feed",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "play-big-faster-podcast",
+          "name": "Play Big Faster Podcast",
+          "by": "Scherrie L. Prince",
+          "url": "https://feeds.libsyn.com/491711/rss",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -2432,6 +2448,22 @@
           "url": "https://feeds.megaphone.fm/NEXTBFZ9418844130",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "the-pete-primeau-show",
+          "name": "The Pete Primeau Show",
+          "by": "Pete Primeau",
+          "url": "https://feed.podbean.com/PetePrimeau/feed.xml",
+          "auto": true,
+          "added": "2026-12-02"
+        },
+        {
+          "id": "the-alicia-branham-podcast",
+          "name": "The Alicia Branham Podcast",
+          "by": "Alicia Branham",
+          "url": "https://anchor.fm/s/103908838/podcast/rss",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -2613,7 +2645,7 @@
     {
       "id": "comm",
       "title": "Communication and public speaking",
-      "hint": "Presenting, persuading, telling a story with data: English for meetings and talks.",
+      "hint": "Presenting, persuading, storytelling: English for meetings and talks.",
       "feeds": [
         {
           "id": "think-fast",
@@ -3089,7 +3121,7 @@
     {
       "id": "science",
       "title": "Science and ideas",
-      "hint": "Research news and storytelling.",
+      "hint": "Research news, physics, biology, space.",
       "feeds": [
         {
           "id": "nature",
@@ -3220,14 +3252,6 @@
           "added": "2026-11-28"
         },
         {
-          "id": "mendelspod-podcast",
-          "name": "Mendelspod Podcast",
-          "by": "Theral Timpson",
-          "url": "https://api.substack.com/feed/podcast/1880068.rss",
-          "auto": true,
-          "added": "2026-11-28"
-        },
-        {
           "id": "darkhorse-podcast",
           "name": "DarkHorse Podcast",
           "by": "Bret Weinstein & Heather Heying",
@@ -3306,6 +3330,14 @@
           "url": "https://www.thenakedscientists.com/rss/naked_astronomy_podcast.xml",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "your-friendly-physicist-and-other-nerds",
+          "name": "Your Friendly Physicist and other Nerds: Stories from Physics and Science",
+          "by": "Lucas Kreuzer",
+          "url": "https://anchor.fm/s/d37f1038/podcast/rss",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -3899,7 +3931,7 @@
     {
       "id": "mind",
       "title": "Psychology and health",
-      "hint": "The brain, behaviour and health, with evidence.",
+      "hint": "The brain, behaviour, fitness and nutrition, with evidence.",
       "feeds": [
         {
           "id": "hidden-brain",
@@ -4786,6 +4818,14 @@
           "url": "https://www.cbc.ca/podcasting/includes/thedevilyouknow.xml",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "missing-murdered-finding-cleo",
+          "name": "Missing & Murdered: Finding Cleo",
+          "by": "CBC",
+          "url": "https://www.cbc.ca/podcasting/includes/missing.xml",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -5082,14 +5122,6 @@
           "added": "2026-11-28"
         },
         {
-          "id": "the-permaculture-vine",
-          "name": "The Permaculture Vine",
-          "by": "Cormac - The Permaculture Vine",
-          "url": "https://api.substack.com/feed/podcast/3828271.rss",
-          "auto": true,
-          "added": "2026-11-28"
-        },
-        {
           "id": "pop-culture-happy-hour",
           "name": "Pop Culture Happy Hour",
           "by": "NPR",
@@ -5272,6 +5304,14 @@
           "url": "https://feeds.simplecast.com/lQwwDIs1",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "culture-raises-us",
+          "name": "Culture Raises US",
+          "by": "iHeartPodcast",
+          "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/3a60d929-1487-4774-9984-b25e01662d17/ad5391f3-240e-41bb-a2ad-b25e01662d34/podcast.rss",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -5471,13 +5511,21 @@
           "url": "https://sbs-ondemand.streamguys1.com/bad-taste/",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "better-german-podcast",
+          "name": "Better German Podcast",
+          "by": "Susanne Schilk-Blümel",
+          "url": "https://letscast.fm/podcasts/better-german-podcast-dccb7bd4/feed",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
     {
       "id": "news",
-      "title": "News, politics and the world",
-      "hint": "Native speed, real interviews. Use 0.9x and the loop.",
+      "title": "News and current affairs",
+      "hint": "Daily news and world affairs at native speed. Use 0.9x and the loop.",
       "feeds": [
         {
           "id": "bbc-global",
@@ -5682,6 +5730,22 @@
           "url": "https://feeds.megaphone.fm/reutersworldnews",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "jacaranda-fm-newswatch-latest-bulletins",
+          "name": "Jacaranda FM Newswatch (Latest Bulletins)",
+          "by": "Jacaranda FM",
+          "url": "https://iono.fm/rss/chan/3353",
+          "auto": true,
+          "added": "2026-12-02"
+        },
+        {
+          "id": "the-audio-long-read",
+          "name": "The Audio Long Read",
+          "by": "The Guardian",
+          "url": "https://www.theguardian.com/news/series/the-audio-long-read/podcast.xml",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -5751,14 +5815,6 @@
           "added": "2026-11-28"
         },
         {
-          "id": "the-origins-podcast-with-lawrence-krauss",
-          "name": "The Origins Podcast with Lawrence Krauss",
-          "by": "Lawrence M. Krauss",
-          "url": "https://api.substack.com/feed/podcast/745084.rss",
-          "auto": true,
-          "added": "2026-11-28"
-        },
-        {
           "id": "the-official-mea-culpa-with-michael-cohe",
           "name": "THE OFFICIAL MEA CULPA WITH MICHAEL COHEN ARCHIVE",
           "by": "Audio Up Media",
@@ -5771,14 +5827,6 @@
           "name": "This Day (An America 250 History Show)",
           "by": "Jody Avirgan & Radiotopia",
           "url": "https://thisday.feed.electionhistory.show/",
-          "auto": true,
-          "added": "2026-11-28"
-        },
-        {
-          "id": "the-double-pivot-soccer-analysis-analyti",
-          "name": "The Double Pivot: Soccer analysis, analytics, and commentary",
-          "by": "Michael Caley",
-          "url": "https://api.substack.com/feed/podcast/2251486/s/500670.rss",
           "auto": true,
           "added": "2026-11-28"
         },
@@ -5925,6 +5973,22 @@
           "url": "https://www.cbc.ca/podcasting/includes/cbcpowerandpolitics.xml",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "the-global-jigsaw",
+          "name": "The Global Jigsaw",
+          "by": "BBC World Service",
+          "url": "https://podcasts.files.bbci.co.uk/w13xtvrk.rss",
+          "auto": true,
+          "added": "2026-12-02"
+        },
+        {
+          "id": "the-anti-dystopians",
+          "name": "The Anti-Dystopians",
+          "by": "Alina Utrata",
+          "url": "https://feeds.acast.com/public/shows/the-anti-dystopians",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
@@ -6346,6 +6410,22 @@
           "url": "https://feeds.feedburner.com/damn-interesting-podcast",
           "auto": true,
           "added": "2026-11-28"
+        },
+        {
+          "id": "we-ride-at-dawn-ish",
+          "name": "We Ride at Dawn (ish)",
+          "by": "Dear Media",
+          "url": "https://feeds.megaphone.fm/DEARMEDIALLC5553558393",
+          "auto": true,
+          "added": "2026-12-02"
+        },
+        {
+          "id": "musicking",
+          "name": "Musicking",
+          "by": "Trinity Lê",
+          "url": "https://rss.buzzsprout.com/2038093.rss",
+          "auto": true,
+          "added": "2026-12-02"
         }
       ]
     },
